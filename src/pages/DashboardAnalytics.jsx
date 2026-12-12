@@ -1,0 +1,371 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js';
+import { Bar, Doughnut } from 'react-chartjs-2';
+import { ArrowUpRight, ClipboardCheck, Download, FileSpreadsheet, Recycle, Route } from 'lucide-react';
+import { getAttendanceForMonth, getEmployees, todayStr } from '../data/api';
+import { shiftFromInTime, shiftKeyFromName } from '../utils/dates';
+import { downloadXlsx } from '../utils/download';
+import { ATTENDANCE_CHART_ROLES } from '../utils/streams';
+import './DashboardAnalytics.css';
+
+ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip);
+
+const SHIFTS = ['Shift 1', 'Shift 2', 'Shift 3'];
+const ROLE_COLORS = ['#1678b9', '#62a9d6', '#42677f', '#bf8638', '#245779', '#b95756', '#86b5cf', '#6d8494'];
+const ROLES = ATTENDANCE_CHART_ROLES.map((role, index) => ({ ...role, color: ROLE_COLORS[index] || '#6d8494' }));
+const CHART_FONT = { family: 'Inter, system-ui, sans-serif', size: 11, weight: 500 };
+const NUMBER = new Intl.NumberFormat('en-IN');
+const WEIGHT = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const MONTHS = Array.from({ length: 12 }, (_, index) => {
+  const month = new Date(2020, index, 1);
+  return {
+    value: String(index + 1).padStart(2, '0'),
+    label: month.toLocaleDateString('en-IN', { month: 'long' }),
+  };
+});
+
+const tooltip = {
+  backgroundColor: '#172c3d',
+  bodyFont: CHART_FONT,
+  titleFont: { ...CHART_FONT, weight: 700 },
+  padding: 10,
+  boxPadding: 4,
+  bodySpacing: 5,
+  cornerRadius: 8,
+};
+
+const attendanceChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  animation: false,
+  interaction: { mode: 'index', intersect: false },
+  scales: {
+    x: {
+      stacked: true,
+      grid: { display: false },
+      border: { color: '#deebf3' },
+      ticks: { color: '#526a7d', font: CHART_FONT },
+    },
+    y: {
+      stacked: true,
+      beginAtZero: true,
+      suggestedMax: 4,
+      border: { display: false, dash: [4, 4] },
+      grid: { color: '#deebf3', drawTicks: false },
+      ticks: { color: '#526a7d', font: CHART_FONT, precision: 0, maxTicksLimit: 5, padding: 8 },
+    },
+  },
+  plugins: { legend: { display: false }, tooltip: { ...tooltip, filter: (item) => item.raw > 0 } },
+};
+
+export function AttendancePanel({ attendance }) {
+  const [roleFilter, setRoleFilter] = useState('');
+  const visibleRoles = roleFilter ? ROLES.filter((role) => role.key === roleFilter) : ROLES;
+  const counts = SHIFTS.map((shift) =>
+    visibleRoles.reduce((total, role) => total + (attendance.chart[shift][role.key] || 0), 0),
+  );
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const activeRole = ROLES.find((role) => role.key === roleFilter);
+  const chartData = {
+    labels: SHIFTS,
+    datasets: visibleRoles.map((role) => ({
+      label: role.label,
+      backgroundColor: role.color,
+      hoverBackgroundColor: role.color,
+      borderRadius: 4,
+      borderSkipped: false,
+      maxBarThickness: 62,
+      data: SHIFTS.map((shift) => attendance.chart[shift][role.key] || 0),
+    })),
+  };
+  const summary = counts.map((count, index) => `${SHIFTS[index]}: ${count}`).join(', ');
+
+  return (
+    <section className="ops-panel attendance-panel" aria-labelledby="attendance-title">
+      <div className="analytics-panel-heading">
+        <div>
+          <h2 id="attendance-title">Shift attendance</h2>
+          <p>Today’s check-ins by role</p>
+        </div>
+        <Link className="analytics-report-link" to="/employees" aria-label="View employees" title="View employees">
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="attendance-metric-row">
+        <div className="attendance-metric" aria-live="polite">
+          <strong>{NUMBER.format(total)}</strong>
+          <span>{activeRole ? `${activeRole.label} check-ins` : 'Total check-ins'}</span>
+        </div>
+        {activeRole && (
+          <button className="attendance-reset" type="button" onClick={() => setRoleFilter('')}>
+            Clear filter
+          </button>
+        )}
+      </div>
+      <div className="attendance-chart">
+        <Bar
+          aria-label={`${activeRole?.label || 'All roles'} check-ins. ${summary}`}
+          data={chartData}
+          options={attendanceChartOptions}
+        />
+      </div>
+      <div className="attendance-legend" role="group" aria-label="Filter attendance by role">
+        {ROLES.map((role) => (
+          <button
+            key={role.key}
+            type="button"
+            aria-pressed={roleFilter === role.key}
+            onClick={() => setRoleFilter(roleFilter === role.key ? '' : role.key)}
+          >
+            <i className="analytics-swatch" style={{ background: role.color }} aria-hidden="true" />
+            {role.label}
+          </button>
+        ))}
+      </div>
+      <div className="attendance-shifts" role="group" aria-label="Shift attendance reports">
+        {SHIFTS.map((shift, index) => (
+          <Link key={shift} to={`/attendance/shift/${shiftKeyFromName(shift)}`}>
+            <span>{shift}<ArrowUpRight size={11} aria-hidden="true" /></span>
+            <strong>{NUMBER.format(counts[index])} {counts[index] === 1 ? 'check-in' : 'check-ins'}</strong>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ReportHeading({ id, title, to, icon: Icon }) {
+  const description = `Open ${title.toLowerCase()}`;
+  return (
+    <div className="analytics-panel-heading analytics-card-heading">
+      <div>
+        <span className="analytics-report-icon"><Icon size={16} aria-hidden="true" /></span>
+        <h2 id={id}>{title}</h2>
+      </div>
+      <Link className="analytics-report-link" to={to} aria-label={description} title={description}>
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
+function StatusBreakdown({ title, statuses, unit, spacious = false }) {
+  const [active, setActive] = useState(null);
+  const total = statuses.reduce((sum, item) => sum + item.count, 0);
+  const selection = active == null ? null : statuses[active];
+  const colors = total ? statuses.map(({ color }, index) =>
+    active == null || active === index ? color : `${color}40`,
+  ) : ['#deebf3'];
+  const chartData = {
+    labels: total ? statuses.map((status) => status.label) : ['No records'],
+    datasets: [{
+      data: total ? statuses.map((status) => status.count) : [1],
+      backgroundColor: colors,
+      hoverBackgroundColor: colors,
+      borderWidth: 0,
+      borderRadius: spacious ? 5 : 3,
+      spacing: total ? 4 : 0,
+    }],
+  };
+
+  function toggleStatus(index) {
+    setActive((previous) => previous === index ? null : index);
+  }
+
+  return (
+    <div className="analytics-donut-layout">
+      <div className="analytics-donut">
+        <Doughnut
+          aria-hidden="true"
+          data={chartData}
+          options={{
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            cutout: spacious ? '73%' : '77%',
+            onClick(_event, elements) {
+              const segment = elements[0];
+              if (total && segment) toggleStatus(segment.index);
+            },
+            onHover(_event, elements, chart) {
+              chart.canvas.style.cursor = total && elements.length ? 'pointer' : '';
+            },
+            plugins: { legend: { display: false }, tooltip: { ...tooltip, enabled: total > 0 } },
+          }}
+        />
+        <div className="analytics-donut-total" role="status">
+          <strong>{NUMBER.format(selection?.count ?? total)}</strong>
+          <span>{selection?.label || unit}</span>
+        </div>
+      </div>
+      <div className="analytics-status-list" role="group" aria-label={`${title} breakdown`}>
+        {statuses.map(({ label, count, color }, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={active === index}
+            onClick={() => toggleStatus(index)}
+          >
+            <i className="analytics-swatch" style={{ background: color }} aria-hidden="true" />
+            <span>{label}</span>
+            <strong>{NUMBER.format(count)}</strong>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function BinStatusPanel({ bins, canManage }) {
+  return (
+    <section className="ops-panel status-panel" aria-labelledby="bin-status-title">
+      <div className="analytics-panel-heading">
+        <div>
+          <h2 id="bin-status-title">Today’s bin status</h2>
+          <p>Current sensor readings</p>
+        </div>
+        {canManage && (
+          <Link className="analytics-report-link" to="/bins" aria-label="Manage bins" title="Manage bins">
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+      <StatusBreakdown
+        title="Today’s bin status"
+        unit="Monitored bins"
+        spacious
+        statuses={[
+          { label: 'Empty', count: bins.Empty, color: '#1678b9' },
+          { label: 'Filled', count: bins.Filled, color: '#dda44d' },
+          { label: 'Offline', count: bins.Offline, color: '#8499a8' },
+        ]}
+      />
+    </section>
+  );
+}
+
+function StatusReport({ id, title, to, icon, statuses, unit, spacious = false }) {
+  return (
+    <section className={`ops-panel ${spacious ? 'status-panel' : 'operations-report'}`} aria-labelledby={id}>
+      <ReportHeading id={id} title={title} to={to} icon={icon} />
+      <StatusBreakdown title={title} statuses={statuses} unit={unit} spacious={spacious} />
+    </section>
+  );
+}
+
+export function RouteClearancePanel({ routes }) {
+  return (
+    <StatusReport
+      id="ops-route-clearance"
+      title="Route clearance"
+      to="/work-reports"
+      icon={Route}
+      unit="Routes"
+      spacious
+      statuses={[
+        { label: 'Completed', count: routes.completed, color: '#1678b9' },
+        { label: 'In progress', count: routes.inProgress, color: '#6e9bb4' },
+      ]}
+    />
+  );
+}
+
+export function InspectionReport({ inspections }) {
+  return (
+    <StatusReport
+      id="ops-inspections"
+      title="Inspections"
+      to="/inspections"
+      icon={ClipboardCheck}
+      unit="Inspections"
+      statuses={[
+        { label: 'Completed', count: inspections.completed, color: '#1678b9' },
+        { label: 'Pending', count: inspections.pending, color: '#dda44d' },
+      ]}
+    />
+  );
+}
+
+export function SegregationReport({ summary }) {
+  const metrics = [
+    { label: 'Wet collected', value: `${WEIGHT.format(summary.wet)} kg`, tone: 'accent' },
+    { label: 'Dry collected', value: `${WEIGHT.format(summary.dry)} kg`, tone: 'steel' },
+    { label: 'Hazardous in store', value: NUMBER.format(summary.inStore), tone: 'slate' },
+    { label: 'Overdue', value: NUMBER.format(summary.overdue), tone: 'amber' },
+  ];
+  return (
+    <section className="ops-panel operations-report segregation-report" aria-labelledby="ops-segregation">
+      <ReportHeading id="ops-segregation" title="Segregation" to="/segregation" icon={Recycle} />
+      <dl className="analytics-segregation">
+        {metrics.map(({ label, value, tone }) => (
+          <div key={label} className={`analytics-seg-${tone}`}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function MusterExport() {
+  const [currentYear, currentMonth] = todayStr().split('-');
+  const [month, setMonth] = useState(currentMonth);
+  const [year, setYear] = useState(currentYear);
+  const [error, setError] = useState('');
+  const firstYear = Math.min(2022, Number(currentYear));
+  const lastYear = Math.max(2027, Number(currentYear) + 1);
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => lastYear - index);
+
+  function handleExport(event) {
+    event.preventDefault();
+    setError('');
+    try {
+      const employees = new Map(getEmployees().map(({ id, employee_id }) => [id, employee_id]));
+      const rows = getAttendanceForMonth(month, year).map((record) => ({
+        'Employee Id': employees.get(record.employee_id) || record.employee_id,
+        'Employee Name': record.employee_name,
+        Designation: record.designation,
+        Date: record.date,
+        'In Time': record.time_in,
+        'Out Time': record.time_out,
+        Shift: shiftFromInTime(record.time_in),
+      }));
+      downloadXlsx(`Muster_${month}_${year}.xlsx`, rows, 'Muster');
+    } catch {
+      setError('The muster roll could not be downloaded. Please try again.');
+    }
+  }
+
+  return (
+    <section className="ops-panel analytics-muster" aria-labelledby="muster-title">
+      <div className="analytics-muster-caption">
+        <span className="analytics-report-icon"><FileSpreadsheet size={18} aria-hidden="true" /></span>
+        <div>
+          <h2 id="muster-title">Muster roll</h2>
+          <p>Monthly attendance export</p>
+        </div>
+      </div>
+      <form onSubmit={handleExport}>
+        <label>
+          Month
+          <select className="form-control" value={month} onChange={(event) => setMonth(event.target.value)}>
+            {MONTHS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+          </select>
+        </label>
+        <label>
+          Year
+          <select className="form-control" value={year} onChange={(event) => setYear(event.target.value)}>
+            {years.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </label>
+        <button type="submit" className="ops-button ops-button-primary">
+          <Download size={16} aria-hidden="true" /> Download Excel
+        </button>
+      </form>
+      {error && <p className="analytics-export-error" role="alert">{error}</p>}
+    </section>
+  );
+}
+

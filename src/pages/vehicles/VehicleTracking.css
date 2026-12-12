@@ -1,0 +1,639 @@
+.tracking-page {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  color: var(--ops-ink);
+}
+
+.tracking-page :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.tracking-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.tracking-heading h1 {
+  margin: 8px 0 5px;
+  color: var(--ops-ink);
+  font-size: clamp(27px, 3.4vw, 36px);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.tracking-heading p {
+  color: var(--ops-muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.tracking-heading p span {
+  margin: 0 4px;
+}
+
+.tracking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ops-action);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tracking-vehicle-picker {
+  width: min(100%, 280px);
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.tracking-vehicle-field {
+  position: relative;
+  display: block;
+}
+
+.tracking-vehicle-field > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--ops-muted);
+  pointer-events: none;
+}
+
+.tracking-action svg {
+  flex-shrink: 0;
+}
+
+.tracking-vehicle-field .form-control {
+  padding-inline-start: 36px;
+  font-weight: 600;
+}
+
+.tracking-page :is(.tracking-map-panel, .tracking-telemetry, .tracking-history) {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tracking-map-panel {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 82px;
+}
+
+.tracking-page .tracking-map-panel.is-expanded {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.tracking-map-header,
+.tracking-history-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 15px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--ops-border);
+}
+
+.tracking-map-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 8px;
+}
+
+.tracking-map-title h2,
+.tracking-panel-heading h2 {
+  color: var(--ops-ink);
+  font-size: 16px;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.tracking-map-plate {
+  color: var(--ops-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tracking-panel-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.tracking-panel-heading p {
+  margin-top: 3px;
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.tracking-heading-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+}
+
+.tracking-map-actions,
+.tracking-report-actions,
+.tracking-map-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tracking-map-actions,
+.tracking-report-actions {
+  margin-left: auto;
+}
+
+.tracking-report-actions {
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.tracking-date-field {
+  margin: 0;
+  min-width: 139px;
+}
+
+.tracking-page .tracking-action {
+  min-height: 37px;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.tracking-report-actions .tracking-action {
+  min-height: 42px;
+}
+
+.tracking-page :is(.tracking-trail-button[aria-pressed='true'], .tracking-replay-button) {
+  border-color: #cfe4f2;
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+}
+
+.tracking-page .tracking-expand-button:not(:disabled) {
+  border-color: var(--ops-action);
+  background: var(--ops-action);
+  color: #fff;
+}
+
+.tracking-page .tracking-expand-button:not(:disabled):hover {
+  border-color: var(--ops-action-hover);
+  background: var(--ops-action-hover);
+  color: #fff;
+}
+
+.tracking-source,
+.tracking-status {
+  display: inline-flex;
+  width: max-content;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #edf3f7;
+  color: var(--ops-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tracking-status-online {
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+}
+
+.tracking-status-moving {
+  background: #dceff9;
+  color: var(--ops-action-hover);
+}
+
+.tracking-source-demo,
+.tracking-status-stale,
+.tracking-status-unavailable {
+  background: #fff3dc;
+  color: #7a4f16;
+}
+
+.tracking-status-offline {
+  background: #feeeec;
+  color: #982e28;
+}
+
+.tracking-status i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tracking-map-body {
+  height: clamp(420px, 65vh, 800px);
+  flex: 0 0 auto;
+  isolation: isolate;
+  background: var(--ops-canvas);
+}
+
+.tracking-map-panel.is-expanded .tracking-map-body {
+  height: auto;
+  min-height: min(52vh, 400px);
+  flex: 1 0 0;
+}
+
+.tracking-map-body > .tracking-map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.tracking-replay-timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--ops-border);
+  color: var(--ops-muted);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracking-replay-timeline input {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ops-action);
+  cursor: pointer;
+}
+
+.tracking-map-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--ops-border);
+  background: var(--ops-canvas);
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tracking-map-fallback svg {
+  flex: 0 0 auto;
+  color: var(--ops-action);
+}
+
+.tracking-map-fallback strong {
+  color: var(--ops-ink);
+}
+
+.tracking-not-found {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  text-align: center;
+  min-height: 300px;
+  color: var(--ops-action);
+}
+
+.tracking-not-found h2 {
+  color: var(--ops-ink);
+  font-size: 17px;
+  font-weight: 730;
+}
+
+.tracking-not-found p {
+  color: var(--ops-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tracking-location-summary,
+.tracking-metrics {
+  display: grid;
+  margin: 0;
+}
+
+.tracking-location-summary {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(110px, 0.47fr);
+  border-top: 1px solid var(--ops-border);
+}
+
+.tracking-location,
+.tracking-metric {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 4px 9px;
+  padding: 13px 16px;
+}
+
+.tracking-metric {
+  border-left: 1px solid var(--ops-border);
+}
+
+.tracking-location svg,
+.tracking-metric svg {
+  grid-row: 1 / span 2;
+  margin-top: 2px;
+  color: var(--ops-action);
+}
+
+.tracking-page :is(.tracking-location, .tracking-metric) :is(dt, dd) {
+  grid-column: 2;
+  margin: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tracking-page :is(.tracking-location, .tracking-metric) dt {
+  color: var(--ops-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.tracking-page :is(.tracking-location, .tracking-metric) dd {
+  color: var(--ops-ink);
+  font-size: 14px;
+  font-weight: 675;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracking-page .tracking-location dd.tracking-coordinates {
+  color: var(--ops-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.tracking-telemetry {
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.tracking-details-header {
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+}
+
+.tracking-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tracking-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff8ea;
+  color: #794e19;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.tracking-table-scroll {
+  width: 100%;
+  overflow: auto;
+}
+
+.tracking-table-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.tracking-table {
+  width: 100%;
+  min-width: 670px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.tracking-table :is(th, td) {
+  padding: 10px 13px;
+  border-bottom: 1px solid #edf3f7;
+  white-space: nowrap;
+}
+
+.tracking-table :is(th, td):first-child {
+  min-width: 170px;
+  padding-left: 16px;
+  white-space: normal;
+}
+
+.tracking-table :is(th, td):last-child {
+  padding-right: 16px;
+}
+
+.tracking-table thead th {
+  background: var(--ops-canvas);
+  color: var(--ops-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tracking-table tbody th {
+  color: var(--ops-ink);
+  font-weight: 650;
+}
+
+.tracking-table tbody th svg {
+  margin-right: 6px;
+  color: var(--ops-action);
+  vertical-align: -3px;
+}
+
+.tracking-table td {
+  color: var(--ops-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tracking-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.tracking-table tbody tr:hover,
+.tracking-table tbody .tracking-selected-row {
+  background: var(--ops-accent-soft);
+}
+
+.tracking-view-button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ops-action);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.tracking-view-button:not(:disabled):hover,
+.tracking-view-button[aria-pressed='true'] {
+  border-color: #cfe4f2;
+  background: var(--ops-accent-soft);
+}
+
+.tracking-view-button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.tracking-history-empty {
+  padding: 38px 16px;
+  color: var(--ops-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .tracking-telemetry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tracking-metrics {
+    border-top: 1px solid var(--ops-border);
+  }
+
+  .tracking-metrics .tracking-metric:first-child {
+    border-left: 0;
+  }
+
+  .tracking-table :is(th, td):last-child {
+    position: sticky;
+    right: 0;
+    background: #fff;
+    box-shadow: -1px 0 0 var(--ops-border);
+  }
+
+  .tracking-table thead th:last-child {
+    background: var(--ops-canvas);
+  }
+
+  .tracking-table tbody tr:is(:hover, .tracking-selected-row) td:last-child {
+    background: var(--ops-accent-soft);
+  }
+}
+
+@media (max-width: 600px) {
+  .tracking-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tracking-vehicle-picker {
+    width: 100%;
+  }
+
+  .tracking-map-header,
+  .tracking-history-header,
+  .tracking-details-header {
+    padding: 12px;
+  }
+
+  .tracking-map-header {
+    gap: 8px 12px;
+  }
+
+  .tracking-map-actions,
+  .tracking-report-actions {
+    margin-left: 0;
+  }
+
+  .tracking-map-actions {
+    width: 100%;
+  }
+
+  .tracking-map-body {
+    height: clamp(300px, 54svh, 460px);
+  }
+
+  .tracking-location-summary {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .tracking-location {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--ops-border);
+  }
+
+  .tracking-location + .tracking-metric {
+    border-left: 0;
+  }
+
+  .tracking-location,
+  .tracking-metric {
+    padding: 11px 9px;
+  }
+
+  .tracking-metrics .tracking-metric {
+    gap: 5px;
+  }
+
+  .tracking-metrics .tracking-metric svg {
+    display: none;
+  }
+
+  .tracking-metrics .tracking-metric :is(dt, dd) {
+    grid-column: 1 / -1;
+  }
+
+  .tracking-map-panel.is-expanded .tracking-map-body {
+    min-height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking-view-button {
+    transition: none;
+  }
+}

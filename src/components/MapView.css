@@ -1,0 +1,178 @@
+.ops-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--ops-border);
+  border-radius: 12px;
+}
+
+.ops-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background-color: var(--ops-border);
+  background-image:
+    linear-gradient(rgb(82 106 125 / 11%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(82 106 125 / 11%) 1px, transparent 1px);
+  background-size: 33px 33px;
+  font-family: inherit;
+}
+
+.ops-map-satellite-label,
+.ops-map-navigation,
+.ops-map-unavailable {
+  position: absolute;
+  z-index: 500;
+}
+
+.ops-map-satellite-label {
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ops-ink);
+  box-shadow: 0 2px 9px rgb(23 44 61 / 22%);
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.ops-map-navigation {
+  top: 12px;
+  right: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.ops-map-navigation > div {
+  display: grid;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgb(23 44 61 / 22%);
+}
+
+.ops-map-navigation button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  background: #fff;
+  color: var(--ops-ink);
+  cursor: pointer;
+}
+
+.ops-map-navigation > button {
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgb(23 44 61 / 22%);
+}
+
+.ops-map-navigation > div > button + button {
+  border-top: 1px solid var(--ops-border);
+}
+
+.ops-map-navigation button:focus-visible {
+  outline-offset: -3px;
+}
+
+.ops-map-navigation button:hover {
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+}
+
+.ops-map-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.ops-map-marker-pin {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ops-muted);
+  color: #fff;
+  box-shadow: 0 2px 7px rgb(23 44 61 / 46%);
+}
+
+.ops-map-marker.is-online .ops-map-marker-pin {
+  background: var(--ops-action);
+}
+
+.ops-map-marker.is-active .ops-map-marker-pin {
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 0 0 6px rgb(105 188 237 / 45%), 0 2px 10px rgb(23 44 61 / 46%);
+}
+
+.ops-map-marker.is-online::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #79c4ef;
+  content: '';
+}
+
+.ops-map-popup {
+  display: grid;
+  gap: 4px;
+  color: var(--ops-muted);
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.ops-map-popup strong {
+  color: var(--ops-ink);
+  font-size: 0.89rem;
+}
+
+.ops-map-popup a {
+  margin-top: 2px;
+  color: var(--ops-action);
+  font-weight: 700;
+}
+
+.ops-map-unavailable {
+  bottom: 26px;
+  left: 12px;
+  display: flex;
+  max-width: calc(100% - 24px);
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ops-muted);
+  font-size: 0.73rem;
+  line-height: 1.3;
+  box-shadow: 0 2px 12px rgb(23 44 61 / 14%);
+}
+
+.ops-map-unavailable button {
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ops-action);
+  font-size: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ops-map .leaflet-control-attribution {
+  color: var(--ops-muted);
+  font-size: 9px;
+  line-height: 1.25;
+}

@@ -1,0 +1,213 @@
+.collection-chart {
+  min-width: 0;
+  padding: 20px 22px 14px;
+  color: var(--ops-ink);
+}
+
+.collection-chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.collection-chart-heading h2 {
+  margin: 0;
+  color: var(--ops-ink);
+  font-size: 1.06rem;
+  font-weight: 720;
+  letter-spacing: -0.026em;
+  line-height: 1.24;
+}
+
+.collection-chart-heading p {
+  margin: 4px 0 0;
+  color: var(--ops-muted);
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.collection-chart-period {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ops-border);
+  border-radius: 9px;
+  background: var(--ops-canvas);
+}
+
+.collection-chart-period button {
+  min-height: 29px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ops-muted);
+  font-size: 0.73rem;
+  font-weight: 620;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms, border-color 150ms;
+}
+
+.collection-chart-period button:hover {
+  color: var(--ops-action);
+  background: var(--ops-accent-soft);
+}
+
+.collection-chart-period button[aria-pressed='true'] {
+  border-color: #d3e6f2;
+  background: #fff;
+  color: var(--ops-action);
+  box-shadow: 0 1px 2px rgb(23 44 61 / 7%);
+}
+
+.collection-chart-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 11px;
+  margin: 14px 0 9px;
+}
+
+.collection-chart-metric strong {
+  color: var(--ops-ink);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 740;
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+}
+
+.collection-chart-metric strong span {
+  color: var(--ops-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.collection-chart-count {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.collection-chart-plot {
+  position: relative;
+  height: 183px;
+}
+
+.collection-chart-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  margin: 0;
+  border: 1px dashed var(--ops-border);
+  border-radius: 10px;
+  background: var(--ops-canvas);
+  color: var(--ops-muted);
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.collection-chart-footer {
+  position: relative;
+  margin-top: 9px;
+  border-top: 1px solid var(--ops-border);
+}
+
+.collection-chart-key {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  color: var(--ops-muted);
+  font-size: 0.73rem;
+  font-weight: 550;
+}
+
+.collection-chart-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--ops-accent);
+}
+
+.collection-chart-values summary {
+  display: flex;
+  width: fit-content;
+  min-height: 36px;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--ops-action);
+  list-style: none;
+  font-size: 0.74rem;
+  font-weight: 670;
+  cursor: pointer;
+}
+
+.collection-chart-values summary::-webkit-details-marker {
+  display: none;
+}
+
+.collection-chart-values summary:hover {
+  text-decoration: underline;
+}
+
+.collection-chart-values[open] summary svg {
+  rotate: 180deg;
+}
+
+.collection-chart-table {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+}
+
+.collection-chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.collection-chart-table th,
+.collection-chart-table td {
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.collection-chart-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ops-canvas);
+  color: var(--ops-muted);
+  font-weight: 650;
+}
+
+.collection-chart-table tbody th,
+.collection-chart-table tbody td {
+  border-top: 1px solid var(--ops-border);
+}
+
+@media (max-width: 550px) {
+  .collection-chart {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-chart-period button {
+    transition: none;
+  }
+}
