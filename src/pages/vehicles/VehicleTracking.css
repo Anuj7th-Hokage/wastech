@@ -194,7 +194,7 @@
   min-height: 42px;
 }
 
-.tracking-page :is(.tracking-trail-button[aria-pressed='true'], .tracking-replay-button) {
+.tracking-page :is(.tracking-trail-button[aria-pressed='true'], .tracking-replay-button, .tracking-live-button) {
   border-color: #cfe4f2;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
@@ -280,25 +280,156 @@
   border-radius: 0;
 }
 
-.tracking-replay-timeline {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+.tracking-route-chip {
+  display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 9px 16px;
   border-top: 1px solid var(--ops-border);
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tracking-route-chip strong {
+  color: var(--ops-ink);
+}
+
+.tracking-replay-panel {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--ops-border);
+  background: #f7fbfd;
   color: var(--ops-muted);
   font-size: 12px;
-  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
-.tracking-replay-timeline input {
+.tracking-replay-heading,
+.tracking-replay-controls,
+.tracking-replay-times {
+  display: flex;
+  align-items: center;
+}
+
+.tracking-replay-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tracking-replay-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.tracking-replay-heading > div > span {
+  color: var(--ops-action);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.tracking-replay-heading strong {
+  color: var(--ops-ink);
+  font-size: 14px;
+}
+
+.tracking-replay-position {
+  padding: 5px 8px;
+  border: 1px solid #cfe4f2;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ops-action);
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.tracking-replay-controls {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tracking-replay-speed {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-weight: 650;
+}
+
+.tracking-replay-speed .form-control {
+  width: 76px;
+  min-height: 37px;
+  padding: 4px 27px 4px 9px;
+}
+
+.tracking-replay-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  font-weight: 650;
+}
+
+.tracking-replay-slider input {
   width: 100%;
   height: 24px;
   margin: 0;
   accent-color: var(--ops-action);
   cursor: pointer;
+}
+
+.tracking-replay-times {
+  justify-content: space-between;
+  margin-top: -9px;
+  padding-left: 104px;
+  font-size: 11px;
+}
+
+.tracking-replay-times strong {
+  color: var(--ops-action);
+}
+
+.tracking-replay-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: 9px;
+  background: var(--ops-border);
+}
+
+.tracking-replay-breakdown > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  padding: 9px 10px;
+  background: #fff;
+}
+
+.tracking-replay-breakdown :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tracking-replay-breakdown dt {
+  color: var(--ops-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.tracking-replay-breakdown dd {
+  color: var(--ops-ink);
+  font-size: 12px;
+  font-weight: 680;
 }
 
 .tracking-map-fallback {
@@ -445,7 +576,7 @@
 
 .tracking-table {
   width: 100%;
-  min-width: 670px;
+  min-width: 740px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 13px;
@@ -459,8 +590,12 @@
 }
 
 .tracking-table :is(th, td):first-child {
-  min-width: 170px;
+  width: 68px;
   padding-left: 16px;
+}
+
+.tracking-table :is(th, td):nth-child(2) {
+  min-width: 170px;
   white-space: normal;
 }
 
@@ -489,6 +624,12 @@
 .tracking-table td {
   color: var(--ops-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.tracking-table .tracking-point-number {
+  color: var(--ops-action);
+  font-size: 11px;
+  font-weight: 750;
 }
 
 .tracking-table tbody tr:last-child :is(th, td) {
@@ -591,6 +732,28 @@
 
   .tracking-map-actions {
     width: 100%;
+  }
+
+  .tracking-replay-panel {
+    padding: 12px;
+  }
+
+  .tracking-replay-speed {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .tracking-replay-slider {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .tracking-replay-times {
+    padding-left: 0;
+  }
+
+  .tracking-replay-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tracking-map-body {

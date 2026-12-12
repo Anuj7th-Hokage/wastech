@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, MapPin, Navigation, Route, Trash2, Truck, Users } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, MapPin, Navigation, Pause, Play, Route, Trash2, Truck, Users } from 'lucide-react';
 import MapView from '../components/MapView';
 import {
   getBinStatusCounts,
@@ -10,6 +11,7 @@ import {
   getVehicles,
   todayStr,
 } from '../data/api';
+import { getDemoFleetRoute } from '../data/demoFleet';
 import { getGpsCoordinates, getGpsStatus, useFleetTelemetry, vehicleTrackingUrl } from '../data/fleet';
 import { isAdmin } from '../data/session';
 import CollectionChart from './CollectionChart';
@@ -49,21 +51,26 @@ function StatCard({ label, value, description, icon: Icon, tone, to }) {
 
 function FleetPanel({ tracked, telemetry }) {
   const { source, latestByVehicleId, loading, error, updatedAt, refresh } = telemetry;
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const markers = tracked.flatMap((vehicle) => {
     const point = latestByVehicleId[vehicle.id];
-    const position = getGpsCoordinates(point);
+    const route = source === 'demo' ? getDemoFleetRoute(vehicle.id) : undefined;
+    const position = route?.positionNow() ?? getGpsCoordinates(point);
     if (!position) return [];
     return [{
       id: vehicle.id,
       position,
+      route,
       title: vehicle.vehicle_no,
-      subtitle: point.address || vehicle.vehicle_name,
-      status: getGpsStatus(point, telemetry),
+      subtitle: route?.name ?? (point?.address || vehicle.vehicle_name),
+      status: route ? 'online' : getGpsStatus(point, telemetry),
       href: vehicleTrackingUrl(vehicle),
     }];
   });
+  const roadRoutes = markers.filter((marker) => marker.route).map(({ id, route }) => ({ id, positions: route.positions }));
+  const isSimulated = roadRoutes.length > 0;
 
-  let status = null;
+  let status = isSimulated ? { tone: 'is-demo', text: playing ? 'Live simulation' : 'Simulation paused' } : null;
   if (source === 'live') {
     if (error) status = { tone: 'is-offline', text: 'GPS unavailable' };
     else if (loading || !updatedAt) status = { tone: 'is-offline', text: 'Connecting GPS' };
@@ -75,11 +82,33 @@ function FleetPanel({ tracked, telemetry }) {
       <div className="ops-panel-heading dashboard-fleet-heading">
         <div>
           <h2 id="fleet-overview">Fleet map</h2>
-          <p>{numberFormat.format(markers.length)} {markers.length === 1 ? 'vehicle' : 'vehicles'} on the map</p>
+          <p>{numberFormat.format(markers.length)} {markers.length === 1 ? 'vehicle' : 'vehicles'} on the map{isSimulated && ' · Hyderabad airport roads'}</p>
         </div>
-        {status && <span className={`ops-status ${status.tone}`}>{status.text}</span>}
+        <div className="dashboard-fleet-actions">
+          {status && <span className={`ops-status ${status.tone}`} role="status">{status.text}</span>}
+          {isSimulated && (
+            <button
+              type="button"
+              className="ops-button dashboard-fleet-playback"
+              aria-label={playing ? 'Pause fleet simulation' : 'Play fleet simulation'}
+              onClick={() => setPlaying((current) => !current)}
+            >
+              {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+              {playing ? 'Pause' : 'Play'}
+            </button>
+          )}
+        </div>
       </div>
-      <MapView markers={markers} compact className="dashboard-map" label="Fleet overview map" />
+      <MapView
+        markers={markers}
+        roadRoutes={roadRoutes}
+        playing={playing}
+        motionDuration={source === 'live' ? 1000 : 0}
+        streetToggle
+        compact
+        className="dashboard-map"
+        label="Fleet map of Rajiv Gandhi International Airport"
+      />
       {error && (
         <div className="dashboard-feed-error" role="status">
           <span>{error}</span>
@@ -90,16 +119,18 @@ function FleetPanel({ tracked, telemetry }) {
         <div className="dashboard-fleet-vehicles" aria-label="GPS-equipped vehicles">
           {tracked.slice(0, 3).map((vehicle) => {
             const point = latestByVehicleId[vehicle.id];
+            const route = markers.find((marker) => marker.id === vehicle.id)?.route;
             const status = getGpsStatus(point, telemetry);
-            const online = status === 'online';
+            const online = Boolean(route) || status === 'online';
             let deviceStatus = 'No signal';
-            if (status === 'unavailable' && point) deviceStatus = 'Last report';
+            if (route) deviceStatus = `${route.name} · ${route.roadType}`;
+            else if (status === 'unavailable' && point) deviceStatus = 'Last report';
             else if (online) deviceStatus = 'Online';
             else if (status === 'stale') deviceStatus = 'Stale position';
             else if (status === 'offline') deviceStatus = 'Offline';
             return (
               <Link
-                className="dashboard-fleet-vehicle"
+                className={`dashboard-fleet-vehicle${route ? ` fleet-tone-${route.tone}` : ''}`}
                 key={vehicle.id}
                 to={vehicleTrackingUrl(vehicle)}
                 aria-label={`View ${vehicle.vehicle_no} tracking, ${deviceStatus.toLowerCase()}`}
@@ -175,13 +206,13 @@ export default function Dashboard() {
           <StatCard key={stat.label} {...stat} value={typeof value === 'number' ? numberFormat.format(value) : value} />
         ))}
       </section>
+      <FleetPanel tracked={linkedVehicles} telemetry={telemetry} />
       <MusterExport />
       <div className="dashboard-grid">
         <AttendancePanel attendance={attendance} />
         <BinStatusPanel bins={bins} canManage={isAdmin()} />
-        <FleetPanel tracked={linkedVehicles} telemetry={telemetry} />
-        <RouteClearancePanel routes={routes} />
         <CollectionChart date={date} />
+        <RouteClearancePanel routes={routes} />
         <SegregationReport summary={segregation} />
         <InspectionReport inspections={inspections} />
       </div>

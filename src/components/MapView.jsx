@@ -11,13 +11,18 @@ const satelliteTiles = {
   url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   attribution: 'Imagery &copy; <a href="https://www.esri.com/en-us/legal/terms/data-attributions">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community',
 };
+const osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const streetTiles = {
+  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: osmAttribution,
+};
 
 const truckGlyph = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5h13v11h-13zM14.5 9h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2.25"/><circle cx="18.5" cy="17.5" r="2.25"/></svg>';
 
-function vehicleIcon(online, active) {
+function vehicleIcon(online, active, tone) {
   const size = active ? 38 : 32;
   return L.divIcon({
-    className: `ops-map-marker${online ? ' is-online' : ''}${active ? ' is-active' : ''}`,
+    className: `ops-map-marker${online ? ' is-online' : ''}${active ? ' is-active' : ''}${tone ? ` fleet-tone-${tone}` : ''}`,
     html: `<span class="ops-map-marker-pin">${truckGlyph}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -30,9 +35,15 @@ const icons = {
   online: vehicleIcon(true, false),
   active: vehicleIcon(false, true),
   activeOnline: vehicleIcon(true, true),
+  teal: vehicleIcon(true, false, 'teal'),
+  blue: vehicleIcon(true, false, 'blue'),
+  violet: vehicleIcon(true, false, 'violet'),
+  activeTeal: vehicleIcon(true, true, 'teal'),
+  activeBlue: vehicleIcon(true, true, 'blue'),
+  activeViolet: vehicleIcon(true, true, 'violet'),
 };
 
-function Camera({ markers, activeId, activePosition, trail, follow, fitTrail, focusKey, reset, compact }) {
+function Camera({ markers, activeId, activePosition, trail, roadRoutes, follow, fitTrail, fitRoadRoutes, focusKey, reset, compact }) {
   const map = useMap();
   const lastRequest = useRef(null);
   const previousPosition = useRef(null);
@@ -40,21 +51,29 @@ function Camera({ markers, activeId, activePosition, trail, follow, fitTrail, fo
 
   useEffect(() => {
     const showTrail = fitTrail && trail.length > 1;
-    const request = JSON.stringify([markers.map((marker) => marker.id), activeId, showTrail, focusKey, reset, compact]);
+    const request = JSON.stringify([markers.map((marker) => marker.id), activeId, showTrail, fitRoadRoutes, focusKey, reset, compact]);
     if (lastRequest.current === request) return;
     lastRequest.current = request;
 
     const position = markers.find((marker) => marker.id === activeId)?.position;
-    if (showTrail) {
+    if (fitRoadRoutes && roadRoutes.length) {
+      map.fitBounds(roadRoutes.flatMap((route) => route.positions), {
+        padding: [44, 44], maxZoom: 17, animate: false,
+      });
+    } else if (showTrail) {
       map.fitBounds(trail, { padding: [44, 44], maxZoom: 17, animate: false });
     } else if (position) {
       map.setView(position, 17, { animate: false });
+    } else if (roadRoutes.length) {
+      map.fitBounds(roadRoutes.flatMap((route) => route.positions), {
+        padding: [30, 36], maxZoom: 16, animate: false,
+      });
     } else if (markers.length > 1) {
       map.fitBounds(markers.map((marker) => marker.position), { padding: [44, 44], maxZoom: 15, animate: false });
     } else {
       map.setView(markers[0]?.position ?? hyderabadAirport, compact ? 15 : 16, { animate: false });
     }
-  }, [map, markers, activeId, trail, fitTrail, focusKey, reset, compact]);
+  }, [map, markers, activeId, trail, roadRoutes, fitTrail, fitRoadRoutes, focusKey, reset, compact]);
 
   useEffect(() => {
     const previous = previousPosition.current;
@@ -73,21 +92,43 @@ function Camera({ markers, activeId, activePosition, trail, follow, fitTrail, fo
   return null;
 }
 
-function VehicleMarker({ marker, active, focusKey, motionDuration }) {
+function VehicleMarker({ marker, active, focusKey, motionDuration, playing }) {
   const map = useMap();
   const markerRef = useRef(null);
   // Keep React Leaflet's position prop stable while its underlying marker animates.
   const [initialPosition] = useState(marker.position);
   const lastFocusKey = useRef(focusKey);
+  const elapsed = useRef(marker.route?.elapsedNow?.() ?? 0);
   const [lat, lng] = marker.position;
+  const positionAt = marker.route?.positionAt;
   const online = marker.status === 'online';
-  const icon = active ? (online ? icons.activeOnline : icons.active) : (online ? icons.online : icons.regular);
+  const activeTone = marker.route ? `active${marker.route.tone[0].toUpperCase()}${marker.route.tone.slice(1)}` : '';
+  const icon = marker.route
+    ? (active ? icons[activeTone] : icons[marker.route.tone])
+    : active ? (online ? icons.activeOnline : icons.active) : (online ? icons.online : icons.regular);
+
+  useEffect(() => {
+    const instance = markerRef.current;
+    if (!instance || !positionAt || !playing) return;
+    let previous;
+    let frame = window.requestAnimationFrame(moveOnRoad);
+
+    function moveOnRoad(now) {
+      // Cap long gaps so a background tab resumes without jumping ahead.
+      if (previous !== undefined) elapsed.current += Math.min(now - previous, 100);
+      previous = now;
+      instance.setLatLng(positionAt(elapsed.current));
+      frame = window.requestAnimationFrame(moveOnRoad);
+    }
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [positionAt, playing]);
 
   useEffect(() => {
     const instance = markerRef.current;
     const jump = lastFocusKey.current !== focusKey;
     lastFocusKey.current = focusKey;
-    if (!instance) return;
+    if (!instance || positionAt) return;
 
     const from = instance.getLatLng();
     const to = L.latLng(lat, lng);
@@ -118,7 +159,7 @@ function VehicleMarker({ marker, active, focusKey, motionDuration }) {
     }
 
     return () => window.cancelAnimationFrame(frame);
-  }, [focusKey, lat, lng, map, motionDuration]);
+  }, [focusKey, lat, lng, map, motionDuration, positionAt]);
 
   return (
     <Marker
@@ -140,13 +181,14 @@ function VehicleMarker({ marker, active, focusKey, motionDuration }) {
   );
 }
 
-function SatelliteBasemap({ onUnavailable }) {
+function Basemap({ layer, showRoadCredit, onUnavailable }) {
   const failed = useRef(false);
+  const tiles = layer === 'satellite' ? satelliteTiles : streetTiles;
 
   return (
     <TileLayer
-      attribution={satelliteTiles.attribution}
-      url={satelliteTiles.url}
+      attribution={showRoadCredit && layer === 'satellite' ? `${tiles.attribution} | Roads ${osmAttribution}` : tiles.attribution}
+      url={tiles.url}
       maxZoom={19}
       maxNativeZoom={18}
       eventHandlers={{
@@ -195,8 +237,12 @@ export default function MapView({
   trail = noPoints,
   follow = false,
   fitTrail = false,
+  fitRoadRoutes = false,
   focusKey,
   motionDuration = 0,
+  roadRoutes = noPoints,
+  playing = false,
+  streetToggle = false,
   compact = false,
   className = '',
   label = 'Fleet location map',
@@ -204,7 +250,25 @@ export default function MapView({
   const [unavailable, setUnavailable] = useState(false);
   const [retry, setRetry] = useState(0);
   const [reset, setReset] = useState(0);
+  const [layer, setLayer] = useState('satellite');
+  const [fellBack, setFellBack] = useState(false);
   const activePosition = markers.find((marker) => marker.id === activeId)?.position;
+
+  function chooseLayer(next) {
+    setLayer(next);
+    setUnavailable(false);
+    setFellBack(false);
+    setRetry((count) => count + 1);
+  }
+
+  function reportAvailability(failed) {
+    if (failed && streetToggle && layer === 'satellite') {
+      setLayer('street');
+      setFellBack(true);
+    } else {
+      setUnavailable(failed);
+    }
+  }
 
   return (
     <section className={`ops-map ${className}`} aria-label={label}>
@@ -213,22 +277,38 @@ export default function MapView({
         zoom={compact ? 15 : 16}
         minZoom={3}
         maxZoom={19}
+        zoomSnap={streetToggle ? 0.25 : 1}
+        zoomDelta={1}
         zoomControl={false}
         scrollWheelZoom={false}
         className="ops-map-canvas"
       >
-        <SatelliteBasemap key={retry} onUnavailable={setUnavailable} />
+        <Basemap key={`${layer}:${retry}`} layer={layer} showRoadCredit={roadRoutes.length > 0} onUnavailable={reportAvailability} />
         <Camera
           markers={markers}
           activeId={activeId}
           activePosition={activePosition}
           trail={trail}
+          roadRoutes={roadRoutes}
           follow={follow}
           fitTrail={fitTrail}
+          fitRoadRoutes={fitRoadRoutes}
           focusKey={focusKey}
           reset={reset}
           compact={compact}
         />
+        {roadRoutes.map((route) => (
+          <Polyline
+            key={route.id}
+            positions={route.positions}
+            pathOptions={{
+              color: layer === 'satellite' ? '#85e8ff' : '#1678b9',
+              weight: 3,
+              opacity: 0.8,
+              interactive: false,
+            }}
+          />
+        ))}
         {trail.length > 1 && (
           <>
             <Polyline positions={trail} pathOptions={{ color: '#fff', weight: 7, opacity: 0.84, interactive: false }} />
@@ -242,21 +322,24 @@ export default function MapView({
             active={marker.id === activeId}
             focusKey={focusKey}
             motionDuration={motionDuration}
+            playing={playing}
           />
         ))}
         <Navigation onReset={() => setReset((count) => count + 1)} />
       </MapContainer>
-      <span className="ops-map-satellite-label">Satellite</span>
-      {unavailable && (
+      {streetToggle ? (
+        <div className="ops-map-layers" role="group" aria-label="Map style">
+          <button type="button" aria-pressed={layer === 'satellite'} onClick={() => chooseLayer('satellite')}>Satellite</button>
+          <button type="button" aria-pressed={layer === 'street'} onClick={() => chooseLayer('street')}>Streets</button>
+        </div>
+      ) : <span className="ops-map-satellite-label">Satellite</span>}
+      {(unavailable || fellBack) && (
         <div className="ops-map-unavailable" role="status">
           <WifiOff size={15} aria-hidden="true" />
-          <span>Satellite tiles are unavailable.</span>
+          <span>{unavailable ? 'Map tiles are unavailable.' : 'Satellite unavailable. Showing streets.'}</span>
           <button
             type="button"
-            onClick={() => {
-              setUnavailable(false);
-              setRetry((count) => count + 1);
-            }}
+            onClick={() => chooseLayer(fellBack && !unavailable ? 'satellite' : layer)}
           >
             Retry
           </button>

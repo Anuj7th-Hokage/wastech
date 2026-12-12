@@ -21,6 +21,7 @@
 }
 
 .ops-map-satellite-label,
+.ops-map-layers,
 .ops-map-navigation,
 .ops-map-unavailable {
   position: absolute;
@@ -40,6 +41,38 @@
   font-weight: 650;
   line-height: 1.2;
   pointer-events: none;
+}
+
+.ops-map-layers {
+  top: 12px;
+  left: 12px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgb(23 44 61 / 22%);
+}
+
+.ops-map-layers button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 0;
+  background: #fff;
+  color: var(--ops-ink);
+  font: inherit;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.ops-map-layers button:focus-visible {
+  outline-offset: -3px;
+}
+
+.ops-map-layers button[aria-pressed='true'],
+.ops-map-layers button:hover {
+  background: var(--ops-accent-soft);
+  color: var(--ops-action);
 }
 
 .ops-map-navigation {
@@ -104,8 +137,12 @@
 }
 
 .ops-map-marker.is-online .ops-map-marker-pin {
-  background: var(--ops-action);
+  background: var(--fleet-vehicle-tone, var(--ops-action));
 }
+
+.fleet-tone-teal { --fleet-vehicle-tone: #087c6e; }
+.fleet-tone-blue { --fleet-vehicle-tone: #215ab4; }
+.fleet-tone-violet { --fleet-vehicle-tone: #713eae; }
 
 .ops-map-marker.is-active .ops-map-marker-pin {
   width: 38px;

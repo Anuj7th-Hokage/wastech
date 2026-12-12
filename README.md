@@ -3,6 +3,12 @@
 Run `npm run dev` to start the Vite app. Vehicle tracking uses labeled demo GPS
 records by default.
 
+The dashboard's fleet map starts a simulation of three vehicles along mapped
+Hyderabad airport roads. Pause or resume it in the map header. The road circuits
+are bundled with the app; only the Esri satellite or OpenStreetMap street tiles
+need an internet connection. Opening one of those vehicles continues with a
+single-vehicle moving simulation on its dedicated tracking page.
+
 ## Live GPS
 
 Set `VITE_GPS_API_URL` in `.env.local` to a GPS endpoint, such as `/api/gps`,

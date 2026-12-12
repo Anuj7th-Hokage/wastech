@@ -1,4 +1,5 @@
 import { todayStr, daysAgo } from '../utils/dates';
+import { getDemoRouteSamples } from './demoFleet';
 
 const today = todayStr();
 const yesterday = daysAgo(1);
@@ -265,40 +266,46 @@ function weekdayOf(dateStr) {
 function buildGpsPoints(today, yesterday) {
   const vehicles = [
     {
+      id: 2,
       imei: '355172102722145',
-      aliases: ['869727074978998'],
-      base: { lat: 17.2403, lng: 78.4298 },
-      addresses: ['RGIA Terminal', 'Cargo Apron', 'Waste Yard', 'T1 Arrivals', 'Fuel Farm'],
-      live: { speed: 18, battery: 87, ignition: 'True', status: 'online', ignChange: `${today}T06:40:00` },
+      live: { speed: 22, battery: 87, ignition: 'True', status: 'online', ignChange: `${today}T06:40:00` },
     },
     {
+      id: 3,
       imei: '355172102719810',
-      aliases: ['869727074978980'],
-      base: { lat: 17.2415, lng: 78.4312 },
-      addresses: ['RGIA Terminal', 'Cargo Bay', 'Apron Road', 'Waste Yard', 'Cargo Gate'],
-      live: { speed: 0, battery: 64, ignition: 'False', status: 'online', ignChange: `${today}T08:15:00` },
+      live: { speed: 32, battery: 64, ignition: 'True', status: 'online', ignChange: `${today}T08:15:00` },
     },
     {
+      id: 5,
       imei: '863014538872996',
-      aliases: ['869727074978873'],
-      base: { lat: 17.2388, lng: 78.4285 },
-      addresses: ['Waste Yard', 'Scrap Dock', 'RGIA Terminal', 'Service Road', 'Cargo Apron'],
-      live: { speed: 22, battery: 91, ignition: 'True', status: 'online', ignChange: `${today}T07:05:00` },
+      live: { speed: 26, battery: 91, ignition: 'True', status: 'online', ignChange: `${today}T07:05:00` },
     },
   ];
 
   const points = [];
   let id = 1;
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const historyEnd = Math.max(0, nowMinutes - 5);
+  const historyStart = Math.min(7 * 60 + 10, Math.max(0, historyEnd - 9 * 5));
+  const historyMinutes = Array.from({ length: 10 }, (_, index) => (
+    Math.round(historyStart + ((historyEnd - historyStart) * index) / 9)
+  ));
+  const timeFromMinutes = (minutes) => (
+    `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
+  );
 
   vehicles.forEach((v) => {
-    // Latest ping (live) — also part of today's history
-    const liveTime = `${today}T${new Date().getHours().toString().padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}:00`;
+    // GPS history sits on that vehicle's dedicated road circuit.
+    const samples = getDemoRouteSamples(v.id, 10);
+    const liveSample = samples.at(-1) || samples[0];
+    const liveTime = `${today}T${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:00`;
     points.push({
       id: id++,
       imei: v.imei,
-      Latitude: v.base.lat,
-      longitude: v.base.lng,
-      address: v.addresses[0],
+      Latitude: liveSample.position[0],
+      longitude: liveSample.position[1],
+      address: liveSample.address,
       LocationTime: liveTime,
       IsIgnitionOn: v.live.ignition,
       Speed: v.live.speed,
@@ -307,33 +314,31 @@ function buildGpsPoints(today, yesterday) {
       IgnitionChangeTime: v.live.ignChange,
     });
 
-    // 8-12 history for today
-    const hours = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
-    hours.forEach((h, i) => {
-      if (i >= 10) return;
+    samples.forEach((sample, i) => {
+      const historyTime = timeFromMinutes(historyMinutes[i] ?? historyEnd);
       points.push({
         id: id++,
         imei: v.imei,
-        Latitude: +(v.base.lat + (i * 0.0008) - 0.002).toFixed(6),
-        longitude: +(v.base.lng + (i * 0.0006) - 0.001).toFixed(6),
-        address: v.addresses[i % v.addresses.length],
-        LocationTime: `${today}T${String(h).padStart(2, '0')}:${String(10 + i * 3).padStart(2, '0')}:00`,
+        Latitude: sample.position[0],
+        longitude: sample.position[1],
+        address: sample.address,
+        LocationTime: `${today}T${historyTime}:00`,
         IsIgnitionOn: i % 3 === 0 ? 'False' : 'True',
         Speed: i % 3 === 0 ? 0 : 12 + i * 2,
         DeviceStatus: 'online',
         BatteryPercent: 95 - i,
-        IgnitionChangeTime: `${today}T${String(h).padStart(2, '0')}:00:00`,
+        IgnitionChangeTime: `${today}T${historyTime}:00`,
       });
     });
 
-    // 3 yesterday
     for (let i = 0; i < 3; i++) {
+      const sample = samples[i] || liveSample;
       points.push({
         id: id++,
         imei: v.imei,
-        Latitude: +(v.base.lat + i * 0.001).toFixed(6),
-        longitude: +(v.base.lng - i * 0.0008).toFixed(6),
-        address: v.addresses[i % v.addresses.length],
+        Latitude: sample.position[0],
+        longitude: sample.position[1],
+        address: sample.address,
         LocationTime: `${yesterday}T${String(9 + i * 2).padStart(2, '0')}:30:00`,
         IsIgnitionOn: i === 1 ? 'False' : 'True',
         Speed: i === 1 ? 0 : 15 + i,
