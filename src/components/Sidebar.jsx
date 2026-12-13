@@ -4,6 +4,7 @@ import {
   ClipboardCheck,
   FileText,
   LayoutDashboard,
+  MessageSquareWarning,
   Trash2,
   Truck,
   Users,
@@ -27,6 +28,7 @@ const links = [
 const reports = [
   { to: '/work-reports', label: 'Work reports', icon: FileText },
   { to: '/inspections', label: 'Inspections', icon: ClipboardCheck },
+  { to: '/complaint-feedback', label: 'Complaint & feedback', icon: MessageSquareWarning },
 ];
 
 export default function Sidebar() {

@@ -224,6 +224,149 @@ export function createSeed() {
     { id: 3, item: 'Spent solvents', container_label: 'HZ-SOL-03', stored_on: daysAgo(40), removed_on: daysAgo(5) },
   ];
 
+  const formLocations = [
+    {
+      id: 1,
+      name: 'Terminal 1',
+      areas: [
+        'Arrival hall',
+        'Departure hall',
+        'Male washroom – Ground',
+        'Female washroom – Ground',
+        'Food court',
+        'Parking',
+        'Other',
+      ],
+    },
+    {
+      id: 2,
+      name: 'Terminal 2',
+      areas: [
+        'Check-in area',
+        'Security queue',
+        'Male washroom – First floor',
+        'Female washroom – First floor',
+        'Boarding gates',
+        'Parking',
+        'Other',
+      ],
+    },
+    {
+      id: 3,
+      name: 'Cargo & Apron',
+      areas: [
+        'Cargo dock',
+        'Apron road',
+        'Staff washroom',
+        'Packing bay',
+        'Other',
+      ],
+    },
+    {
+      id: 4,
+      name: 'Waste Yard',
+      areas: [
+        'Wet stream bay',
+        'Dry stream bay',
+        'Hazardous store',
+        'Scrap yard',
+        'Other',
+      ],
+    },
+  ];
+
+  const complaints = [
+    {
+      id: 1,
+      raisedBy: 'Neha Kulkarni',
+      mobileNumber: '9876501234',
+      email: 'neha.k@example.com',
+      locationId: 1,
+      locationName: 'Terminal 1',
+      area: 'Male washroom – Ground',
+      description: 'Wet floor near the entrance and overflowing sanitary bin.',
+      photoUrl: img('Washroom-complaint'),
+      status: '0',
+      createdAt: `${today} 09:12:00`,
+      completedAt: null,
+    },
+    {
+      id: 2,
+      raisedBy: 'Amit Joshi',
+      mobileNumber: '9123456780',
+      email: 'amit.j@example.com',
+      locationId: 3,
+      locationName: 'Cargo & Apron',
+      area: 'Cargo dock',
+      description: 'Dry waste spilled near BIN-D-009 after morning collection.',
+      photoUrl: img('Cargo-spill'),
+      status: '1',
+      createdAt: `${today} 07:40:00`,
+      completedAt: `${today} 08:25:00`,
+    },
+    {
+      id: 3,
+      raisedBy: 'Sara Fernandes',
+      mobileNumber: '',
+      email: 'sara.f@example.com',
+      locationId: 2,
+      locationName: 'Terminal 2',
+      area: 'Food court',
+      description: 'Food court wet bin is filled and smells strongly.',
+      photoUrl: img('Foodcourt-bin'),
+      status: '0',
+      createdAt: `${yesterday} 16:05:00`,
+      completedAt: null,
+    },
+  ];
+
+  const feedbackEntries = [
+    {
+      id: 1,
+      raisedBy: 'Rohan Mehta',
+      mobileNumber: '9988776655',
+      email: 'rohan.m@example.com',
+      locationId: 1,
+      locationName: 'Terminal 1',
+      area: 'Arrival hall',
+      answers: {
+        q1: 'Happy',
+        q2: 'Neutral',
+        q3: 'Happy',
+        q4: 'Happy',
+        q5: 'Neutral',
+        q6: 'Happy',
+      },
+      suggestions: 'Add more wet bins near the arrivals exit.',
+      description: 'Overall clean, but bins fill up quickly in the evening.',
+      status: '1',
+      createdAt: `${today} 10:20:00`,
+      completedAt: `${today} 11:00:00`,
+    },
+    {
+      id: 2,
+      raisedBy: 'Priya Nair',
+      mobileNumber: '9811122233',
+      email: 'priya.n@example.com',
+      locationId: 4,
+      locationName: 'Waste Yard',
+      area: 'Hazardous store',
+      answers: {
+        q1: 'Unhappy',
+        q2: 'Unhappy',
+        q3: 'Neutral',
+        q4: 'Unhappy',
+        q5: 'Neutral',
+        q6: 'Neutral',
+      },
+      suggestions: 'Improve labeling and keep walkways clear around hazardous drums.',
+      description: 'Yard feels cluttered after the last delivery.',
+      status: '0',
+      createdAt: `${today} 08:55:00`,
+      completedAt: null,
+    },
+  ];
+
   return {
     bins,
     binAlerts,
@@ -239,6 +382,9 @@ export function createSeed() {
     segStreams,
     collections,
     hazardStore,
+    formLocations,
+    complaints,
+    feedbackEntries,
     counters: {
       bin: 12,
       binAlert: 4,
@@ -254,6 +400,8 @@ export function createSeed() {
       segStream: 17,
       collection: 11,
       hazard: 3,
+      complaint: 3,
+      feedback: 2,
     },
   };
 }

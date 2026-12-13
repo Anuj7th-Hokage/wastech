@@ -23,6 +23,12 @@ import SetupTab from './pages/segregation/SetupTab';
 import CollectionLogTab from './pages/segregation/CollectionLogTab';
 import HazardStoreTab from './pages/segregation/HazardStoreTab';
 import ReportTab from './pages/segregation/ReportTab';
+import FormsLanding from './pages/forms/FormsLanding';
+import ComplaintForm from './pages/forms/ComplaintForm';
+import FeedbackForm from './pages/forms/FeedbackForm';
+import ComplaintFeedbackLayout from './pages/portal/ComplaintFeedbackLayout';
+import ComplaintsTab from './pages/portal/ComplaintsTab';
+import FeedbackTab from './pages/portal/FeedbackTab';
 import { isLoggedIn } from './data/session';
 
 function LoginGate() {
@@ -61,6 +67,10 @@ export default function App() {
           <Route path="/work-reports" element={<WorkReports />} />
           <Route path="/work-reports/:id" element={<WorkRouteChecklist />} />
           <Route path="/inspections" element={<InspectionReports />} />
+          <Route path="/complaint-feedback" element={<ComplaintFeedbackLayout />}>
+            <Route index element={<ComplaintsTab />} />
+            <Route path="feedback" element={<FeedbackTab />} />
+          </Route>
           <Route path="/segregation" element={<SegregationLayout />}>
             <Route index element={<SetupTab />} />
             <Route path="log" element={<CollectionLogTab />} />
@@ -68,6 +78,9 @@ export default function App() {
             <Route path="report" element={<ReportTab />} />
           </Route>
         </Route>
+        <Route path="/forms" element={<FormsLanding />} />
+        <Route path="/forms/complaint" element={<ComplaintForm />} />
+        <Route path="/forms/feedback" element={<FeedbackForm />} />
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>

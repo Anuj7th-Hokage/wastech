@@ -574,4 +574,87 @@ export function getSegCategories() {
   ];
 }
 
+/* ---------- Complaint & Feedback portal ---------- */
+export const FEEDBACK_QUESTIONS = [
+  { key: 'q1', label: 'How satisfied are you with the overall quality of facility services?' },
+  { key: 'q2', label: 'How would you rate the cleanliness and hygiene standards maintained?' },
+  { key: 'q3', label: 'Is the staff well-trained and equipped to handle their responsibilities?' },
+  { key: 'q4', label: 'How would you rate the overall cleanliness and hygiene in your area?' },
+  { key: 'q5', label: 'Was the housekeeping staff approachable and responsive to requests?' },
+  { key: 'q6', label: 'Was the washroom cleaned regularly?' },
+];
+
+export function getFormLocations() {
+  return clone(db.formLocations);
+}
+
+export function getFormLocation(id) {
+  return clone(db.formLocations.find((loc) => loc.id === Number(id)));
+}
+
+export function getComplaints() {
+  return clone(db.complaints.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))));
+}
+
+export function getFeedbackEntries() {
+  return clone(db.feedbackEntries.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))));
+}
+
+export function addComplaint(data) {
+  const location = db.formLocations.find((loc) => loc.id === Number(data.locationId));
+  const row = {
+    id: nextId('complaint'),
+    raisedBy: String(data.raisedBy || '').trim(),
+    mobileNumber: String(data.mobileNumber || '').trim(),
+    email: String(data.email || '').trim(),
+    locationId: Number(data.locationId),
+    locationName: location?.name || '',
+    area: String(data.area || '').trim(),
+    description: String(data.description || '').trim(),
+    photoUrl: data.photoUrl || null,
+    status: '0',
+    createdAt: `${todayStr()} ${new Date().toTimeString().slice(0, 8)}`,
+    completedAt: null,
+  };
+  db.complaints.unshift(row);
+  return clone(row);
+}
+
+export function addFeedbackEntry(data) {
+  const location = db.formLocations.find((loc) => loc.id === Number(data.locationId));
+  const row = {
+    id: nextId('feedback'),
+    raisedBy: String(data.raisedBy || '').trim(),
+    mobileNumber: String(data.mobileNumber || '').trim(),
+    email: String(data.email || '').trim(),
+    locationId: Number(data.locationId),
+    locationName: location?.name || '',
+    area: String(data.area || '').trim(),
+    answers: { ...(data.answers || {}) },
+    suggestions: String(data.suggestions || '').trim(),
+    description: String(data.description || '').trim(),
+    status: '0',
+    createdAt: `${todayStr()} ${new Date().toTimeString().slice(0, 8)}`,
+    completedAt: null,
+  };
+  db.feedbackEntries.unshift(row);
+  return clone(row);
+}
+
+export function markComplaintCompleted(id) {
+  const row = db.complaints.find((item) => item.id === Number(id));
+  if (!row) return null;
+  row.status = '1';
+  row.completedAt = `${todayStr()} ${new Date().toTimeString().slice(0, 8)}`;
+  return clone(row);
+}
+
+export function markFeedbackCompleted(id) {
+  const row = db.feedbackEntries.find((item) => item.id === Number(id));
+  if (!row) return null;
+  row.status = '1';
+  row.completedAt = `${todayStr()} ${new Date().toTimeString().slice(0, 8)}`;
+  return clone(row);
+}
+
 export { todayStr, daysAgo };

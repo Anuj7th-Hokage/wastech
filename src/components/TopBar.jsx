@@ -14,6 +14,7 @@ const pageTitles = {
   segregation: 'Segregation',
   'work-reports': 'Work reports',
   inspections: 'Inspections',
+  'complaint-feedback': 'Complaint & feedback',
 };
 
 export default function TopBar() {
