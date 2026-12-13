@@ -44,7 +44,12 @@ export function getBins(filter = 'All') {
   if (filter && filter !== 'All') {
     list = list.filter((b) => b.bin_sensor === '1' && b.sensor_status === filter);
   }
-  return list;
+  // Prefer bin.route_name; fall back to the route stop that references this bin.
+  return list.map((b) => {
+    if (b.route_name) return b;
+    const stop = db.routeStops.find((s) => Number(s.bin_id) === Number(b.id));
+    return { ...b, route_name: stop?.route_name || null };
+  });
 }
 
 export function getBin(id) {
@@ -65,8 +70,21 @@ export function addBin(data) {
     sensor_status: 'Empty',
     bin_sensor: '1',
     stream: data.stream,
+    route_name: data.route_name || null,
   };
   db.bins.push(bin);
+  // Link the new bin onto the selected route as a stop.
+  if (data.route_name) {
+    db.routeStops.push({
+      id: nextId('routeStop'),
+      route_name: data.route_name,
+      area: data.area || 'General',
+      bin_location: data.bin_location || data.details || data.bin_no,
+      bin_id: bin.id,
+      start_time: data.start_time || '09:00',
+      end_time: data.end_time || '09:30',
+    });
+  }
   return clone(bin);
 }
 
