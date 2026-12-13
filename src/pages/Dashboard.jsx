@@ -7,7 +7,6 @@ import {
   getTodayAttendanceByShift,
   getTodayRouteClearance,
   getTodaySegregationSummary,
-  getTodaySupervisorReport,
   getVehicles,
   todayStr,
 } from '../data/api';
@@ -18,7 +17,6 @@ import CollectionChart from './CollectionChart';
 import {
   AttendancePanel,
   BinStatusPanel,
-  InspectionReport,
   MusterExport,
   RouteClearancePanel,
   SegregationReport,
@@ -156,7 +154,6 @@ export default function Dashboard() {
   const attendance = getTodayAttendanceByShift();
   const bins = getBinStatusCounts();
   const routes = getTodayRouteClearance();
-  const inspections = getTodaySupervisorReport();
   const segregation = getTodaySegregationSummary();
   const vehicles = getVehicles();
   const telemetry = useFleetTelemetry(vehicles);
@@ -214,7 +211,6 @@ export default function Dashboard() {
         <CollectionChart date={date} />
         <RouteClearancePanel routes={routes} />
         <SegregationReport summary={segregation} />
-        <InspectionReport inspections={inspections} />
       </div>
     </div>
   );

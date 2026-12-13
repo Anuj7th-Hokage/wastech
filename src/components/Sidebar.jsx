@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ClipboardCheck,
   FileText,
   LayoutDashboard,
   MessageSquareWarning,
@@ -27,7 +26,6 @@ const links = [
 
 const reports = [
   { to: '/work-reports', label: 'Work reports', icon: FileText },
-  { to: '/inspections', label: 'Inspections', icon: ClipboardCheck },
   { to: '/complaint-feedback', label: 'Complaint & feedback', icon: MessageSquareWarning },
 ];
 

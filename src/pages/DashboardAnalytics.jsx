@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
-import { ArrowUpRight, ClipboardCheck, Download, FileSpreadsheet, Recycle, Route } from 'lucide-react';
+import { ArrowUpRight, Download, FileSpreadsheet, Recycle, Route } from 'lucide-react';
 import { getAttendanceForMonth, getEmployees, todayStr } from '../data/api';
 import { shiftFromInTime, shiftKeyFromName } from '../utils/dates';
 import { downloadXlsx } from '../utils/download';
@@ -266,22 +266,6 @@ export function RouteClearancePanel({ routes }) {
       statuses={[
         { label: 'Completed', count: routes.completed, color: '#059669' },
         { label: 'In progress', count: routes.inProgress, color: '#6e9bb4' },
-      ]}
-    />
-  );
-}
-
-export function InspectionReport({ inspections }) {
-  return (
-    <StatusReport
-      id="ops-inspections"
-      title="Inspections"
-      to="/inspections"
-      icon={ClipboardCheck}
-      unit="Inspections"
-      statuses={[
-        { label: 'Completed', count: inspections.completed, color: '#059669' },
-        { label: 'Pending', count: inspections.pending, color: '#dda44d' },
       ]}
     />
   );

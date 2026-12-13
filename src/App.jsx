@@ -17,7 +17,6 @@ import Shifts from './pages/shifts/Shifts';
 import ShiftAttendance from './pages/shifts/ShiftAttendance';
 import WorkReports from './pages/work/WorkReports';
 import WorkRouteChecklist from './pages/work/WorkRouteChecklist';
-import InspectionReports from './pages/inspections/InspectionReports';
 import SegregationLayout from './pages/segregation/SegregationLayout';
 import SetupTab from './pages/segregation/SetupTab';
 import CollectionLogTab from './pages/segregation/CollectionLogTab';
@@ -66,7 +65,6 @@ export default function App() {
           <Route path="/attendance/shift/:shiftKey" element={<ShiftAttendance />} />
           <Route path="/work-reports" element={<WorkReports />} />
           <Route path="/work-reports/:id" element={<WorkRouteChecklist />} />
-          <Route path="/inspections" element={<InspectionReports />} />
           <Route path="/complaint-feedback" element={<ComplaintFeedbackLayout />}>
             <Route index element={<ComplaintsTab />} />
             <Route path="feedback" element={<FeedbackTab />} />

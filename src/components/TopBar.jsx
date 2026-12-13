@@ -13,7 +13,6 @@ const pageTitles = {
   attendance: 'Shift attendance',
   segregation: 'Segregation',
   'work-reports': 'Work reports',
-  inspections: 'Inspections',
   'complaint-feedback': 'Complaint & feedback',
 };
 
