@@ -195,7 +195,7 @@
 }
 
 .tracking-page :is(.tracking-trail-button[aria-pressed='true'], .tracking-replay-button, .tracking-live-button) {
-  border-color: #cfe4f2;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
 }
@@ -236,7 +236,7 @@
 }
 
 .tracking-status-moving {
-  background: #dceff9;
+  background: #d1fae5;
   color: var(--ops-action-hover);
 }
 
@@ -302,7 +302,7 @@
   gap: 12px;
   padding: 14px 16px 16px;
   border-top: 1px solid var(--ops-border);
-  background: #f7fbfd;
+  background: #f7fdf9;
   color: var(--ops-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -340,7 +340,7 @@
 
 .tracking-replay-position {
   padding: 5px 8px;
-  border: 1px solid #cfe4f2;
+  border: 1px solid #b7e4d0;
   border-radius: 999px;
   background: #fff;
   color: var(--ops-action);
@@ -659,7 +659,7 @@
 
 .tracking-view-button:not(:disabled):hover,
 .tracking-view-button[aria-pressed='true'] {
-  border-color: #cfe4f2;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
 }
 

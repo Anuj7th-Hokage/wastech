@@ -141,7 +141,7 @@
 }
 
 .fleet-tone-teal { --fleet-vehicle-tone: #087c6e; }
-.fleet-tone-blue { --fleet-vehicle-tone: #215ab4; }
+.fleet-tone-blue { --fleet-vehicle-tone: #059669; }
 .fleet-tone-violet { --fleet-vehicle-tone: #713eae; }
 
 .ops-map-marker.is-active .ops-map-marker-pin {
@@ -158,7 +158,7 @@
   height: 10px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #79c4ef;
+  background: #34d399;
   content: '';
 }
 

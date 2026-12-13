@@ -144,7 +144,7 @@
 }
 
 .fleet-directory-table tbody tr:hover {
-  background: #f7fbfe;
+  background: #f7fdf9;
 }
 
 .fleet-directory-table tbody tr:last-child > :first-child {
@@ -239,14 +239,14 @@
 }
 
 .fleet-directory-row-actions .fleet-directory-track {
-  border-color: #cfe4f2;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
 }
 
 .fleet-directory-row-actions .fleet-directory-track:not(:disabled):hover {
-  border-color: #abd0e7;
-  background: #dbedf9;
+  border-color: #86efac;
+  background: #d1fae5;
 }
 
 .fleet-directory-row-actions .fleet-directory-track:disabled {

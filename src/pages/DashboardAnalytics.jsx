@@ -12,9 +12,9 @@ import './DashboardAnalytics.css';
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip);
 
 const SHIFTS = ['Shift 1', 'Shift 2', 'Shift 3'];
-const ROLE_COLORS = ['#1678b9', '#62a9d6', '#42677f', '#bf8638', '#245779', '#b95756', '#86b5cf', '#6d8494'];
-const ROLES = ATTENDANCE_CHART_ROLES.map((role, index) => ({ ...role, color: ROLE_COLORS[index] || '#6d8494' }));
-const CHART_FONT = { family: 'Inter, system-ui, sans-serif', size: 11, weight: 500 };
+const ROLE_COLORS = ['#059669', '#34d399', '#047857', '#bf8638', '#0f766e', '#b95756', '#86efac', '#4d7c67'];
+const ROLES = ATTENDANCE_CHART_ROLES.map((role, index) => ({ ...role, color: ROLE_COLORS[index] || '#4d7c67' }));
+const CHART_FONT = { family: 'Plus Jakarta Sans, system-ui, sans-serif', size: 11, weight: 500 };
 const NUMBER = new Intl.NumberFormat('en-IN');
 const WEIGHT = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const MONTHS = Array.from({ length: 12 }, (_, index) => {
@@ -26,7 +26,7 @@ const MONTHS = Array.from({ length: 12 }, (_, index) => {
 });
 
 const tooltip = {
-  backgroundColor: '#172c3d',
+  backgroundColor: '#064e3b',
   bodyFont: CHART_FONT,
   titleFont: { ...CHART_FONT, weight: 700 },
   padding: 10,
@@ -44,16 +44,16 @@ const attendanceChartOptions = {
     x: {
       stacked: true,
       grid: { display: false },
-      border: { color: '#deebf3' },
-      ticks: { color: '#526a7d', font: CHART_FONT },
+      border: { color: '#d1eadf' },
+      ticks: { color: '#3f6b58', font: CHART_FONT },
     },
     y: {
       stacked: true,
       beginAtZero: true,
       suggestedMax: 4,
       border: { display: false, dash: [4, 4] },
-      grid: { color: '#deebf3', drawTicks: false },
-      ticks: { color: '#526a7d', font: CHART_FONT, precision: 0, maxTicksLimit: 5, padding: 8 },
+      grid: { color: '#d1eadf', drawTicks: false },
+      ticks: { color: '#3f6b58', font: CHART_FONT, precision: 0, maxTicksLimit: 5, padding: 8 },
     },
   },
   plugins: { legend: { display: false }, tooltip: { ...tooltip, filter: (item) => item.raw > 0 } },
@@ -156,7 +156,7 @@ function StatusBreakdown({ title, statuses, unit, spacious = false }) {
   const selection = active == null ? null : statuses[active];
   const colors = total ? statuses.map(({ color }, index) =>
     active == null || active === index ? color : `${color}40`,
-  ) : ['#deebf3'];
+  ) : ['#d1eadf'];
   const chartData = {
     labels: total ? statuses.map((status) => status.label) : ['No records'],
     datasets: [{
@@ -236,7 +236,7 @@ export function BinStatusPanel({ bins, canManage }) {
         unit="Monitored bins"
         spacious
         statuses={[
-          { label: 'Empty', count: bins.Empty, color: '#1678b9' },
+          { label: 'Empty', count: bins.Empty, color: '#059669' },
           { label: 'Filled', count: bins.Filled, color: '#dda44d' },
           { label: 'Offline', count: bins.Offline, color: '#8499a8' },
         ]}
@@ -264,7 +264,7 @@ export function RouteClearancePanel({ routes }) {
       unit="Routes"
       spacious
       statuses={[
-        { label: 'Completed', count: routes.completed, color: '#1678b9' },
+        { label: 'Completed', count: routes.completed, color: '#059669' },
         { label: 'In progress', count: routes.inProgress, color: '#6e9bb4' },
       ]}
     />
@@ -280,7 +280,7 @@ export function InspectionReport({ inspections }) {
       icon={ClipboardCheck}
       unit="Inspections"
       statuses={[
-        { label: 'Completed', count: inspections.completed, color: '#1678b9' },
+        { label: 'Completed', count: inspections.completed, color: '#059669' },
         { label: 'Pending', count: inspections.pending, color: '#dda44d' },
       ]}
     />

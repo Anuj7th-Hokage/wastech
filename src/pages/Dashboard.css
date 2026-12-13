@@ -81,7 +81,7 @@
 }
 
 .dashboard-stat:hover {
-  border-color: #bfdaeb;
+  border-color: #b7e4d0;
   color: var(--ops-ink);
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(23 44 61 / 8%);
@@ -109,7 +109,7 @@
 }
 
 .dashboard-stat-slate {
-  background: #edf3f6;
+  background: #eef7f2;
   color: #496578;
 }
 
@@ -119,8 +119,8 @@
 }
 
 .dashboard-stat-sky {
-  background: #eaf4f9;
-  color: #306b8c;
+  background: #ecfdf5;
+  color: #047857;
 }
 
 .dashboard-stat-label {
@@ -224,7 +224,7 @@
 }
 
 .dashboard-fleet-vehicle:hover {
-  border-color: #bfdaeb;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-ink);
   text-decoration: none;

@@ -25,10 +25,10 @@ const periods = [
 
 const weightFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 const dayFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
-const chartFont = { family: 'Inter, system-ui, sans-serif', size: 11, weight: 500 };
-const chartColor = '#1678b9';
-const gridColor = '#deebf3';
-const axisColor = '#526a7d';
+const chartFont = { family: 'Plus Jakarta Sans, system-ui, sans-serif', size: 11, weight: 500 };
+const chartColor = '#059669';
+const gridColor = '#d1eadf';
+const axisColor = '#3f6b58';
 
 function collectionSeries(date, days) {
   const hourly = days === 1;
@@ -73,7 +73,7 @@ function CollectionPlot({ points, hourly }) {
     ? {
         borderColor: chartColor,
         borderWidth: 2.5,
-        backgroundColor: '#e9f5fd',
+        backgroundColor: '#ecfdf5',
         fill: 'origin',
         cubicInterpolationMode: 'monotone',
         pointBackgroundColor: '#fff',
@@ -124,7 +124,7 @@ function CollectionPlot({ points, hourly }) {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#172c3d',
+        backgroundColor: '#064e3b',
         displayColors: false,
         padding: 10,
         cornerRadius: 8,

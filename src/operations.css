@@ -1,14 +1,14 @@
 :root {
-  --ops-ink: #172c3d;
-  --ops-muted: #526a7d;
-  --ops-border: #deebf3;
-  --ops-accent: #1678b9;
-  --ops-accent-soft: #e9f5fd;
-  --ops-action: #11659f;
-  --ops-action-hover: #0d5181;
-  --ops-canvas: #f4f9fc;
+  --ops-ink: #064e3b;
+  --ops-muted: #3f6b58;
+  --ops-border: #d1eadf;
+  --ops-accent: #10b981;
+  --ops-accent-soft: #ecfdf5;
+  --ops-action: #059669;
+  --ops-action-hover: #047857;
+  --ops-canvas: #f4fbf7;
   --ops-radius: 16px;
-  --ops-shadow: 0 1px 2px rgb(23 44 61 / 5%);
+  --ops-shadow: 0 1px 2px rgb(6 78 59 / 6%);
 }
 
 .app-shell {
@@ -104,7 +104,7 @@
   border-radius: 11px;
   background: var(--ops-action);
   color: #fff;
-  box-shadow: 0 2px 3px rgb(17 101 159 / 16%);
+  box-shadow: 0 2px 3px rgb(5 150 105 / 18%);
 }
 
 .workspace-brand-name {
@@ -161,7 +161,7 @@
   padding: 9px 11px;
   border: 1px solid transparent;
   border-radius: 9px;
-  color: #374f63;
+  color: #245c45;
   font-size: 0.83rem;
   font-weight: 560;
   white-space: nowrap;
@@ -180,7 +180,7 @@
 }
 
 .workspace-nav-link[aria-current] {
-  border-color: #d9ecf9;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
   font-weight: 660;
@@ -228,7 +228,7 @@
 
 .workspace-breadcrumb svg {
   flex-shrink: 0;
-  color: #6e879a;
+  color: #5a7d6c;
 }
 
 .workspace-account {
@@ -283,7 +283,7 @@
   border: 1px solid var(--ops-border);
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 12px 30px rgb(23 44 61 / 13%);
+  box-shadow: 0 12px 30px rgb(6 78 59 / 12%);
 }
 
 .workspace-account-menu button {
@@ -547,10 +547,10 @@
   justify-content: center;
   gap: 7px;
   padding: 8px 12px;
-  border: 1px solid #d7e6ef;
+  border: 1px solid #c8e6d8;
   border-radius: 9px;
   background: #fff;
-  color: #394f62;
+  color: #245c45;
   font-size: 0.81rem;
   font-weight: 650;
   line-height: 1.2;
@@ -560,7 +560,7 @@
 }
 
 .ops-button:hover {
-  border-color: #c1ddeb;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
   text-decoration: none;
@@ -580,7 +580,7 @@
 
 .ops-button-primary:hover {
   background: var(--ops-action-hover);
-  box-shadow: 0 3px 10px rgb(17 101 159 / 19%);
+  box-shadow: 0 3px 10px rgb(5 150 105 / 20%);
 }
 
 .ops-button-icon {
@@ -615,7 +615,7 @@
 }
 
 .ops-status.is-online {
-  border-color: #d5eaf7;
+  border-color: #b7e4d0;
   background: var(--ops-accent-soft);
   color: var(--ops-action);
 }
@@ -675,7 +675,7 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     padding: 7px max(14px, 2.6vw);
-    scrollbar-color: #c4dbe9 transparent;
+    scrollbar-color: #a7dcc2 transparent;
     scrollbar-width: thin;
   }
 

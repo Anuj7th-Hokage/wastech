@@ -302,7 +302,7 @@ export default function MapView({
             key={route.id}
             positions={route.positions}
             pathOptions={{
-              color: layer === 'satellite' ? '#85e8ff' : '#1678b9',
+              color: layer === 'satellite' ? '#86efac' : '#059669',
               weight: 3,
               opacity: 0.8,
               interactive: false,
@@ -312,7 +312,7 @@ export default function MapView({
         {trail.length > 1 && (
           <>
             <Polyline positions={trail} pathOptions={{ color: '#fff', weight: 7, opacity: 0.84, interactive: false }} />
-            <Polyline positions={trail} pathOptions={{ color: '#1678b9', weight: 4, opacity: 1, interactive: false }} />
+            <Polyline positions={trail} pathOptions={{ color: '#059669', weight: 4, opacity: 1, interactive: false }} />
           </>
         )}
         {markers.map((marker) => (

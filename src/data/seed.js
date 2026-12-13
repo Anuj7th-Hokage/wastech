@@ -24,18 +24,18 @@ export const USERS = [
 
 export function createSeed() {
   const bins = [
-    { id: 1, bin_no: 'BIN-W-001', bin_type: '120 L', details: 'Terminal 1 wet waste', qrcode: 'BIN-W-001', sensor_status: 'Filled', bin_sensor: '1', stream: 'Wet' },
-    { id: 2, bin_no: 'BIN-D-002', bin_type: '240 L', details: 'Arrival hall dry', qrcode: 'BIN-D-002', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
-    { id: 3, bin_no: 'BIN-S-003', bin_type: '120 L', details: 'Washroom sanitary', qrcode: null, sensor_status: 'Offline', bin_sensor: '1', stream: 'Sanitary' },
-    { id: 4, bin_no: 'BIN-SC-004', bin_type: '660 L', details: 'Special care store', qrcode: 'BIN-SC-004', sensor_status: 'Filled', bin_sensor: '1', stream: 'Special Care' },
-    { id: 5, bin_no: 'BIN-H-005', bin_type: '1100 L', details: 'Hazardous yard', qrcode: 'BIN-H-005', sensor_status: 'Empty', bin_sensor: '1', stream: 'Hazardous' },
-    { id: 6, bin_no: 'BIN-E-006', bin_type: '240 L', details: 'IT scrap point', qrcode: null, sensor_status: 'Offline', bin_sensor: '1', stream: 'E-Waste' },
-    { id: 7, bin_no: 'BIN-R-007', bin_type: '3000 L', details: 'Scrap yard metal', qrcode: 'BIN-R-007', sensor_status: 'Filled', bin_sensor: '1', stream: 'Scrap' },
-    { id: 8, bin_no: 'BIN-W-008', bin_type: '5000 L', details: 'Canteen wet bulk', qrcode: 'BIN-W-008', sensor_status: 'Empty', bin_sensor: '1', stream: 'Wet' },
-    { id: 9, bin_no: 'BIN-D-009', bin_type: '1100 L', details: 'Cargo dry packing', qrcode: 'BIN-D-009', sensor_status: 'Offline', bin_sensor: '0', stream: 'Dry' },
-    { id: 10, bin_no: 'BIN-S-010', bin_type: '660 L', details: 'Staff washrooms', qrcode: 'BIN-S-010', sensor_status: 'Filled', bin_sensor: '0', stream: 'Sanitary' },
-    { id: 11, bin_no: 'BIN-H-011', bin_type: '120 L', details: 'Workshop oil', qrcode: 'BIN-H-011', sensor_status: 'Empty', bin_sensor: '0', stream: 'Hazardous' },
-    { id: 12, bin_no: 'BIN-SC-012', bin_type: '240 L', details: 'Paint store', qrcode: 'BIN-SC-012', sensor_status: 'Filled', bin_sensor: '0', stream: 'Special Care' },
+    { id: 1, bin_no: 'BIN-W-001', bin_type: '120 L', details: 'Terminal 1 wet waste', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Wet' },
+    { id: 2, bin_no: 'BIN-D-002', bin_type: '240 L', details: 'Arrival hall dry', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
+    { id: 3, bin_no: 'BIN-S-003', bin_type: '120 L', details: 'Washroom sanitary', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'Sanitary' },
+    { id: 4, bin_no: 'BIN-SC-004', bin_type: '660 L', details: 'Special care store', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Special Care' },
+    { id: 5, bin_no: 'BIN-H-005', bin_type: '1100 L', details: 'Hazardous yard', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Hazardous' },
+    { id: 6, bin_no: 'BIN-E-006', bin_type: '240 L', details: 'IT scrap point', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'E-Waste' },
+    { id: 7, bin_no: 'BIN-R-007', bin_type: '3000 L', details: 'Scrap yard metal', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Scrap' },
+    { id: 8, bin_no: 'BIN-W-008', bin_type: '5000 L', details: 'Canteen wet bulk', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Wet' },
+    { id: 9, bin_no: 'BIN-D-009', bin_type: '1100 L', details: 'Cargo dry packing', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '0', stream: 'Dry' },
+    { id: 10, bin_no: 'BIN-S-010', bin_type: '660 L', details: 'Staff washrooms', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Sanitary' },
+    { id: 11, bin_no: 'BIN-H-011', bin_type: '120 L', details: 'Workshop oil', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '0', stream: 'Hazardous' },
+    { id: 12, bin_no: 'BIN-SC-012', bin_type: '240 L', details: 'Paint store', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Special Care' },
   ];
 
   const binAlerts = [
@@ -183,23 +183,23 @@ export function createSeed() {
   ];
 
   const segStreams = [
-    { id: 1, category: 'Solid Waste (4-Stream)', stream: 'Wet', color: '#10b981', examples: 'canteen food scraps', rule: 'green bin, keep wet waste separate', is_active: 1 },
-    { id: 2, category: 'Solid Waste (4-Stream)', stream: 'Dry', color: '#3b82f6', examples: 'packaging, paper, plastics', rule: 'blue bin, keep dry waste separate', is_active: 1 },
-    { id: 3, category: 'Solid Waste (4-Stream)', stream: 'Sanitary', color: '#ef4444', examples: 'washroom waste', rule: 'red bin, do not mix with wet or dry', is_active: 1 },
-    { id: 4, category: 'Solid Waste (4-Stream)', stream: 'Special Care', color: '#eab308', examples: 'bulbs, paint cans', rule: 'yellow bin, keep out of the other three', is_active: 1 },
-    { id: 5, category: 'Hazardous Industrial Waste', stream: 'Used oil', color: '#f97316', examples: 'used lubricating oil', rule: 'labeled container, separate from general waste, maximum 90 days on site', is_active: 1 },
-    { id: 6, category: 'Hazardous Industrial Waste', stream: 'Chemical sludge', color: '#f97316', examples: 'process sludge', rule: 'labeled container, separate from general waste, maximum 90 days on site', is_active: 1 },
-    { id: 7, category: 'Hazardous Industrial Waste', stream: 'Oil-soaked rags', color: '#f97316', examples: 'workshop rags', rule: 'labeled container, separate from general waste, maximum 90 days on site', is_active: 1 },
-    { id: 8, category: 'Hazardous Industrial Waste', stream: 'Spent solvents', color: '#f97316', examples: 'cleaning solvents', rule: 'labeled container, separate from general waste, maximum 90 days on site', is_active: 1 },
-    { id: 9, category: 'Hazardous Industrial Waste', stream: 'ETP sludge', color: '#f97316', examples: 'treatment plant sludge', rule: 'labeled container, separate from general waste, maximum 90 days on site', is_active: 1 },
-    { id: 10, category: 'E-Waste & Batteries', stream: 'IT hardware', color: '#8b5cf6', examples: 'laptops, monitors', rule: 'dedicated dry labeled point, away from general scrap', is_active: 1 },
-    { id: 11, category: 'E-Waste & Batteries', stream: 'Circuit boards', color: '#8b5cf6', examples: 'PCBs', rule: 'dedicated dry labeled point, away from general scrap', is_active: 1 },
-    { id: 12, category: 'E-Waste & Batteries', stream: 'UPS batteries', color: '#8b5cf6', examples: 'lead-acid UPS', rule: 'dedicated dry labeled point, away from general scrap', is_active: 1 },
-    { id: 13, category: 'E-Waste & Batteries', stream: 'Fluorescent lamps', color: '#8b5cf6', examples: 'tube lights', rule: 'dedicated dry labeled point, away from general scrap', is_active: 1 },
-    { id: 14, category: 'Recyclable Industrial Scrap', stream: 'Metal', color: '#64748b', examples: 'steel offcuts', rule: 'sort by material in the scrap yard', is_active: 1 },
-    { id: 15, category: 'Recyclable Industrial Scrap', stream: 'Clean cardboard', color: '#64748b', examples: 'carton boxes', rule: 'sort by material in the scrap yard', is_active: 1 },
-    { id: 16, category: 'Recyclable Industrial Scrap', stream: 'Wooden pallets', color: '#64748b', examples: 'shipping pallets', rule: 'sort by material in the scrap yard', is_active: 1 },
-    { id: 17, category: 'Recyclable Industrial Scrap', stream: 'Clean plastic', color: '#64748b', examples: 'HDPE drums', rule: 'sort by material in the scrap yard', is_active: 1 },
+    { id: 1, category: 'Solid Waste (4-Stream)', stream: 'Wet', color: '#10b981', examples: 'canteen food scraps', rule: 'Food waste, Liquid waste, Organic wet, Other wet', is_active: 1 },
+    { id: 2, category: 'Solid Waste (4-Stream)', stream: 'Dry', color: '#3b82f6', examples: 'packaging, paper, plastics', rule: 'Plastic, Thermocol, Paper, Other dry', is_active: 1 },
+    { id: 3, category: 'Solid Waste (4-Stream)', stream: 'Sanitary', color: '#ef4444', examples: 'washroom waste', rule: 'Sanitary pads, Diapers, Medical sanitary, Other sanitary', is_active: 1 },
+    { id: 4, category: 'Solid Waste (4-Stream)', stream: 'Special Care', color: '#eab308', examples: 'bulbs, paint cans', rule: 'Isolation waste, Contaminated linen, Care packaging, Other special care', is_active: 1 },
+    { id: 5, category: 'Hazardous Industrial Waste', stream: 'Used oil', color: '#f97316', examples: 'used lubricating oil', rule: 'Chemicals, Oils & solvents, Batteries, Other hazardous', is_active: 1 },
+    { id: 6, category: 'Hazardous Industrial Waste', stream: 'Chemical sludge', color: '#f97316', examples: 'process sludge', rule: 'Chemicals, Oils & solvents, Batteries, Other hazardous', is_active: 1 },
+    { id: 7, category: 'Hazardous Industrial Waste', stream: 'Oil-soaked rags', color: '#f97316', examples: 'workshop rags', rule: 'Chemicals, Oils & solvents, Batteries, Other hazardous', is_active: 1 },
+    { id: 8, category: 'Hazardous Industrial Waste', stream: 'Spent solvents', color: '#f97316', examples: 'cleaning solvents', rule: 'Chemicals, Oils & solvents, Batteries, Other hazardous', is_active: 1 },
+    { id: 9, category: 'Hazardous Industrial Waste', stream: 'ETP sludge', color: '#f97316', examples: 'treatment plant sludge', rule: 'Chemicals, Oils & solvents, Batteries, Other hazardous', is_active: 1 },
+    { id: 10, category: 'E-Waste & Batteries', stream: 'IT hardware', color: '#8b5cf6', examples: 'laptops, monitors', rule: 'Cables, Circuit boards, Gadgets, Other e-waste', is_active: 1 },
+    { id: 11, category: 'E-Waste & Batteries', stream: 'Circuit boards', color: '#8b5cf6', examples: 'PCBs', rule: 'Cables, Circuit boards, Gadgets, Other e-waste', is_active: 1 },
+    { id: 12, category: 'E-Waste & Batteries', stream: 'UPS batteries', color: '#8b5cf6', examples: 'lead-acid UPS', rule: 'Cables, Circuit boards, Gadgets, Other e-waste', is_active: 1 },
+    { id: 13, category: 'E-Waste & Batteries', stream: 'Fluorescent lamps', color: '#8b5cf6', examples: 'tube lights', rule: 'Cables, Circuit boards, Gadgets, Other e-waste', is_active: 1 },
+    { id: 14, category: 'Recyclable Industrial Scrap', stream: 'Metal', color: '#64748b', examples: 'steel offcuts', rule: 'Metal, Clean cardboard, Wooden pallets, Clean plastic', is_active: 1 },
+    { id: 15, category: 'Recyclable Industrial Scrap', stream: 'Clean cardboard', color: '#64748b', examples: 'carton boxes', rule: 'Metal, Clean cardboard, Wooden pallets, Clean plastic', is_active: 1 },
+    { id: 16, category: 'Recyclable Industrial Scrap', stream: 'Wooden pallets', color: '#64748b', examples: 'shipping pallets', rule: 'Metal, Clean cardboard, Wooden pallets, Clean plastic', is_active: 1 },
+    { id: 17, category: 'Recyclable Industrial Scrap', stream: 'Clean plastic', color: '#64748b', examples: 'HDPE drums', rule: 'Metal, Clean cardboard, Wooden pallets, Clean plastic', is_active: 1 },
   ];
 
   // Collection rows: for bin streams Wet/Dry use those names; for dashboard Wet/Dry kg sum by stream Wet/Dry

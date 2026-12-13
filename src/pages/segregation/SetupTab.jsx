@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { getSegStreams, toggleSegStream } from '../../data/api';
-import { isAdmin } from '../../data/session';
+import { getSegStreams } from '../../data/api';
 import SuccessDialog from '../../components/SuccessDialog';
 
 const colorNames = {
@@ -26,16 +25,8 @@ function StreamColor({ value }) {
 }
 
 export default function SetupTab() {
-  const admin = isAdmin();
-  const [rows, setRows] = useState(() => getSegStreams());
+  const [rows] = useState(() => getSegStreams());
   const [success, setSuccess] = useState('');
-
-  const onToggle = (row, checked) => {
-    if (!admin) return;
-    toggleSegStream(row.id, checked);
-    setRows(getSegStreams());
-    setSuccess(`${row.stream} ${checked ? 'enabled' : 'disabled'}`);
-  };
 
   return (
     <section className="card segregation-configuration" aria-labelledby="seg-streams-title">
@@ -52,7 +43,6 @@ export default function SetupTab() {
               <th scope="col" role="columnheader">Color</th>
               <th scope="col" role="columnheader">Examples</th>
               <th scope="col" role="columnheader">Sorting rule</th>
-              <th scope="col" role="columnheader">Status</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
@@ -71,24 +61,6 @@ export default function SetupTab() {
                 <td role="cell" className="segregation-config-rule">
                   <span className="segregation-config-label" aria-hidden="true">Sorting rule</span>
                   {r.rule}
-                </td>
-                <td role="cell" className="segregation-config-status">
-                  {admin ? (
-                    <label className="switch">
-                      <input
-                        type="checkbox"
-                        role="switch"
-                        aria-label={`${r.stream} active`}
-                        checked={r.is_active === 1}
-                        onChange={(event) => onToggle(r, event.target.checked)}
-                      />
-                      <span className="slider" aria-hidden="true" />
-                    </label>
-                  ) : (
-                    <span className={`badge ${r.is_active === 1 ? 'badge-on' : 'badge-offline'}`}>
-                      {r.is_active === 1 ? 'Active' : 'Inactive'}
-                    </span>
-                  )}
                 </td>
               </tr>
             ))}
