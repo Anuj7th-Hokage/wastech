@@ -8,20 +8,18 @@ import {
   updateBin,
   deleteBin,
   generateBinQr,
-  getActiveStreamsForBins,
   getRoutes,
 } from '../../data/api';
 import { isAdmin } from '../../data/session';
 import { BIN_TYPES } from '../../utils/streams';
 import { matchesSearch } from '../../utils/search';
-import StreamDot from '../../components/StreamDot';
 import Modal from '../../components/Modal';
 import SuccessDialog from '../../components/SuccessDialog';
 import DeleteDialog from '../../components/DeleteDialog';
 import PageHeader from '../../components/PageHeader';
 import DirectoryFilters, { DirectorySelect } from '../../components/DirectoryFilters';
 
-const emptyForm = { bin_no: '', bin_type: '', stream: '', details: '', route_name: '' };
+const emptyForm = { bin_no: '', bin_type: '', location: '', details: '', route_name: '' };
 const binStatusTones = { Empty: 'is-online', Filled: 'is-attention', Offline: 'is-offline' };
 
 export default function BinManagement() {
@@ -40,10 +38,9 @@ export default function BinManagement() {
   const query = search.trim();
   const filtered = rows.filter((row) => {
     const matchesStatus = filter === 'All' || (row.bin_sensor === '1' && row.sensor_status === filter);
-    return matchesStatus && matchesSearch(query, row.bin_no, row.bin_type, row.stream, row.details);
+    return matchesStatus && matchesSearch(query, row.bin_no, row.bin_type, row.location, row.route_name, row.details);
   });
 
-  const streams = getActiveStreamsForBins();
   const routes = getRoutes();
 
   function clearFilters() {
@@ -53,7 +50,7 @@ export default function BinManagement() {
 
   const submitAdd = () => {
     if (!admin) return;
-    if (!form.bin_no || !form.bin_type || !form.stream || !form.route_name) return;
+    if (!form.bin_no || !form.bin_type || !form.location || !form.route_name) return;
     addBin(form);
     setShowAdd(false);
     setForm(emptyForm);
@@ -62,7 +59,7 @@ export default function BinManagement() {
 
   const submitEdit = () => {
     if (!admin || !editId) return;
-    if (!form.bin_no || !form.bin_type || !form.stream) return;
+    if (!form.bin_no || !form.bin_type || !form.location) return;
     updateBin(editId, form);
     setShowEdit(false);
     setSuccess('Bin updated');
@@ -93,7 +90,7 @@ export default function BinManagement() {
     setForm({
       bin_no: b.bin_no,
       bin_type: b.bin_type,
-      stream: b.stream,
+      location: b.location || '',
       details: b.details || '',
     });
     setShowEdit(true);
@@ -116,7 +113,7 @@ export default function BinManagement() {
 
       <DirectoryFilters
         noun="bins"
-        placeholder="Bin number, stream, or location"
+        placeholder="Bin number, location, or route"
         search={search}
         onSearch={setSearch}
         shown={filtered.length}
@@ -139,7 +136,7 @@ export default function BinManagement() {
                 <th>Sr. No.</th>
                 <th>Bin No.</th>
                 <th>Bin Type</th>
-                <th>Stream</th>
+                <th>Location</th>
                 <th>Route</th>
                 <th>Sensor status</th>
                 {admin && <th>QR code</th>}
@@ -149,14 +146,14 @@ export default function BinManagement() {
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={admin ? 9 : 7} className="empty-cell">{rows.length ? 'No matching bins.' : 'No bins in the directory.'}</td></tr>
+                <tr><td colSpan={admin ? 8 : 6} className="empty-cell">{rows.length ? 'No matching bins.' : 'No bins in the directory.'}</td></tr>
               ) : (
                 filtered.map((b, i) => (
                   <tr key={b.id}>
                     <td>{i + 1}</td>
                     <td className="record-name">{b.bin_no}</td>
                     <td>{b.bin_type}</td>
-                    <td><StreamDot stream={b.stream} /></td>
+                    <td>{b.location || <span className="record-muted">—</span>}</td>
                     <td>{b.route_name || <span className="record-muted">—</span>}</td>
                     <td>
                       {b.bin_sensor === '1' ? (
@@ -194,7 +191,7 @@ export default function BinManagement() {
       </div>
 
       <Modal open={showAdd} title="Add Bin" onClose={() => setShowAdd(false)}>
-        <BinForm form={form} setForm={setForm} streams={streams} routes={routes} showRoute />
+        <BinForm form={form} setForm={setForm} routes={routes} showRoute />
         <div className="modal-actions">
           <button type="button" className="btn btn-secondary" onClick={() => setShowAdd(false)}>Close</button>
           <button type="button" className="btn btn-primary" onClick={submitAdd}>Add</button>
@@ -202,7 +199,7 @@ export default function BinManagement() {
       </Modal>
 
       <Modal open={showEdit} title="Update Bin" onClose={() => setShowEdit(false)}>
-        <BinForm form={form} setForm={setForm} streams={streams} />
+        <BinForm form={form} setForm={setForm} />
         <div className="modal-actions">
           <button type="button" className="btn btn-danger" onClick={() => setDeleteId(editId)}>Delete</button>
           <button type="button" className="btn btn-secondary" onClick={() => setShowEdit(false)}>Close</button>
@@ -223,7 +220,7 @@ export default function BinManagement() {
   );
 }
 
-function BinForm({ form, setForm, streams, routes = [], showRoute = false }) {
+function BinForm({ form, setForm, routes = [], showRoute = false }) {
   const id = useId();
   return (
     <>
@@ -239,11 +236,8 @@ function BinForm({ form, setForm, streams, routes = [], showRoute = false }) {
         </select>
       </div>
       <div className="form-group">
-        <label htmlFor={`${id}-stream`}>Stream</label>
-        <select id={`${id}-stream`} className="form-control" value={form.stream} onChange={(e) => setForm({ ...form, stream: e.target.value })}>
-          <option value="">Select</option>
-          {streams.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
+        <label htmlFor={`${id}-location`}>Location</label>
+        <input id={`${id}-location`} className="form-control" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} required />
       </div>
       {showRoute ? (
         <div className="form-group">

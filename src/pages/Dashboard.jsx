@@ -4,13 +4,14 @@ import { ArrowUpRight, CalendarDays, MapPin, Navigation, Pause, Play, Route, Tra
 import MapView from '../components/MapView';
 import {
   getBinStatusCounts,
+  getBins,
+  getRouteStops,
   getTodayAttendanceByShift,
   getTodayRouteClearance,
-  getTodaySegregationSummary,
   getVehicles,
   todayStr,
 } from '../data/api';
-import { getDemoFleetRoute } from '../data/demoFleet';
+import { binsOnDemoRoute, getDemoFleetRoute } from '../data/demoFleet';
 import { getGpsCoordinates, getGpsStatus, useFleetTelemetry, vehicleTrackingUrl } from '../data/fleet';
 import { isAdmin } from '../data/session';
 import CollectionChart from './CollectionChart';
@@ -65,7 +66,18 @@ function FleetPanel({ tracked, telemetry }) {
       href: vehicleTrackingUrl(vehicle),
     }];
   });
-  const roadRoutes = markers.filter((marker) => marker.route).map(({ id, route }) => ({ id, positions: route.positions }));
+  const roadRoutes = markers.filter((marker) => marker.route).map(({ id, route }) => ({
+    id,
+    positions: route.positions,
+    colors: route.colors,
+  }));
+  const bins = source === 'demo'
+    ? markers.flatMap((marker) => (
+      marker.route
+        ? binsOnDemoRoute(marker.route, getRouteStops(marker.route.collectionRoute), getBins())
+        : []
+    ))
+    : [];
   const isSimulated = roadRoutes.length > 0;
 
   let status = isSimulated ? { tone: 'is-demo', text: playing ? 'Live simulation' : 'Simulation paused' } : null;
@@ -79,8 +91,8 @@ function FleetPanel({ tracked, telemetry }) {
     <section className="ops-panel dashboard-fleet" aria-labelledby="fleet-overview">
       <div className="ops-panel-heading dashboard-fleet-heading">
         <div>
-          <h2 id="fleet-overview">Fleet map</h2>
-          <p>{numberFormat.format(markers.length)} {markers.length === 1 ? 'vehicle' : 'vehicles'} on the map{isSimulated && ' · Hyderabad airport roads'}</p>
+          <h2 id="fleet-overview">Live GPS map</h2>
+          <p>{numberFormat.format(markers.length)} {markers.length === 1 ? 'tracked vehicle' : 'tracked vehicles'} on separate routes{isSimulated && bins.length ? ` · ${bins.length} bins` : ''}</p>
         </div>
         <div className="dashboard-fleet-actions">
           {status && <span className={`ops-status ${status.tone}`} role="status">{status.text}</span>}
@@ -88,7 +100,7 @@ function FleetPanel({ tracked, telemetry }) {
             <button
               type="button"
               className="ops-button dashboard-fleet-playback"
-              aria-label={playing ? 'Pause fleet simulation' : 'Play fleet simulation'}
+              aria-label={playing ? 'Pause live GPS simulation' : 'Play live GPS simulation'}
               onClick={() => setPlaying((current) => !current)}
             >
               {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
@@ -100,12 +112,13 @@ function FleetPanel({ tracked, telemetry }) {
       <MapView
         markers={markers}
         roadRoutes={roadRoutes}
+        bins={bins}
         playing={playing}
         motionDuration={source === 'live' ? 1000 : 0}
         streetToggle
         compact
         className="dashboard-map"
-        label="Fleet map of Rajiv Gandhi International Airport"
+        label="Live GPS map of Rajiv Gandhi International Airport"
       />
       {error && (
         <div className="dashboard-feed-error" role="status">
@@ -114,14 +127,14 @@ function FleetPanel({ tracked, telemetry }) {
         </div>
       )}
       {tracked.length ? (
-        <div className="dashboard-fleet-vehicles" aria-label="GPS-equipped vehicles">
+        <div className="dashboard-fleet-vehicles" aria-label="Live GPS tracked vehicles">
           {tracked.slice(0, 3).map((vehicle) => {
             const point = latestByVehicleId[vehicle.id];
             const route = markers.find((marker) => marker.id === vehicle.id)?.route;
             const status = getGpsStatus(point, telemetry);
             const online = Boolean(route) || status === 'online';
             let deviceStatus = 'No signal';
-            if (route) deviceStatus = `${route.name} · ${route.roadType}`;
+            if (route) deviceStatus = `${route.collectionRoute} · ${route.name}`;
             else if (status === 'unavailable' && point) deviceStatus = 'Last report';
             else if (online) deviceStatus = 'Online';
             else if (status === 'stale') deviceStatus = 'Stale position';
@@ -144,7 +157,7 @@ function FleetPanel({ tracked, telemetry }) {
           })}
         </div>
       ) : (
-        <p className="dashboard-fleet-empty">No GPS-linked vehicles in the fleet.</p>
+        <p className="dashboard-fleet-empty">No vehicles with live GPS tracking.</p>
       )}
     </section>
   );
@@ -154,7 +167,6 @@ export default function Dashboard() {
   const attendance = getTodayAttendanceByShift();
   const bins = getBinStatusCounts();
   const routes = getTodayRouteClearance();
-  const segregation = getTodaySegregationSummary();
   const vehicles = getVehicles();
   const telemetry = useFleetTelemetry(vehicles);
   const linkedVehicles = vehicles.filter((vehicle) => vehicle.imei || telemetry.latestByVehicleId[vehicle.id]);
@@ -168,7 +180,7 @@ export default function Dashboard() {
   const date = todayStr();
 
   const stats = [
-    { label: 'Fleet vehicles', value: vehicles.length, description: `${linkedVehicles.length} with GPS`, icon: Truck, tone: 'accent', to: '/vehicles' },
+    { label: 'Live GPS vehicles', value: linkedVehicles.length, description: 'Vehicles with live tracking', icon: Truck, tone: 'accent', to: '/vehicles/track' },
     { label: 'Shift check-ins', value: attendanceCount, description: 'Across today’s 3 shifts', icon: Users, tone: 'slate', to: '/employees' },
     { label: 'Monitored bins', value: bins.Filled + bins.Empty + bins.Offline, description: `${bins.Filled} filled · ${bins.Offline} offline`, icon: Trash2, tone: 'amber', to: '/bins' },
     {
@@ -194,7 +206,7 @@ export default function Dashboard() {
             {dashboardDate.format(new Date(`${date}T12:00:00`))}
           </time>
           <Link className="ops-button ops-button-primary" to={vehicleTrackingUrl(onlineVehicle)}>
-            <Navigation size={16} aria-hidden="true" /> Track fleet
+            <Navigation size={16} aria-hidden="true" /> Track live GPS
           </Link>
         </div>
       </header>
@@ -208,9 +220,9 @@ export default function Dashboard() {
       <div className="dashboard-grid">
         <AttendancePanel attendance={attendance} />
         <BinStatusPanel bins={bins} canManage={isAdmin()} />
-        <CollectionChart date={date} />
+        <CollectionChart />
         <RouteClearancePanel routes={routes} />
-        <SegregationReport summary={segregation} />
+        <SegregationReport />
       </div>
     </div>
   );

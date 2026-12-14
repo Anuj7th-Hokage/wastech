@@ -330,12 +330,77 @@
   flex-direction: column;
 }
 
+.segregation-report-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.segregation-report-heading .analytics-card-heading {
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.analytics-segregation-note {
+  margin: 10px 0 0;
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.analytics-segregation-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.segregation-chart {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.segregation-donut {
+  position: relative;
+  height: 132px;
+}
+
+.segregation-type-list {
+  display: grid;
+  gap: 7px;
+  min-height: 0;
+}
+
+.segregation-type-list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.segregation-type-list i {
+  margin: 0;
+}
+
+.segregation-type-list strong {
+  color: var(--ops-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.segregation-empty {
+  height: 120px;
+  margin-top: 14px;
+}
+
 .analytics-segregation {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
 }
 
 .analytics-segregation div {

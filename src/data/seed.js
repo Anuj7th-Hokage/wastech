@@ -24,18 +24,22 @@ export const USERS = [
 
 export function createSeed() {
   const bins = [
-    { id: 1, bin_no: 'BIN-W-001', bin_type: '120 L', details: 'Terminal 1 wet waste', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Wet' },
-    { id: 2, bin_no: 'BIN-D-002', bin_type: '240 L', details: 'Arrival hall dry', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
-    { id: 3, bin_no: 'BIN-S-003', bin_type: '120 L', details: 'Washroom sanitary', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'Sanitary' },
-    { id: 4, bin_no: 'BIN-SC-004', bin_type: '660 L', details: 'Special care store', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Special Care' },
-    { id: 5, bin_no: 'BIN-H-005', bin_type: '1100 L', details: 'Hazardous yard', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Hazardous' },
-    { id: 6, bin_no: 'BIN-E-006', bin_type: '240 L', details: 'IT scrap point', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'E-Waste' },
-    { id: 7, bin_no: 'BIN-R-007', bin_type: '3000 L', details: 'Scrap yard metal', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Scrap' },
-    { id: 8, bin_no: 'BIN-W-008', bin_type: '5000 L', details: 'Canteen wet bulk', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Wet' },
-    { id: 9, bin_no: 'BIN-D-009', bin_type: '1100 L', details: 'Cargo dry packing', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '0', stream: 'Dry' },
-    { id: 10, bin_no: 'BIN-S-010', bin_type: '660 L', details: 'Staff washrooms', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Sanitary' },
-    { id: 11, bin_no: 'BIN-H-011', bin_type: '120 L', details: 'Workshop oil', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '0', stream: 'Hazardous' },
-    { id: 12, bin_no: 'BIN-SC-012', bin_type: '240 L', details: 'Paint store', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Special Care' },
+    { id: 1, bin_no: 'BIN-W-001', bin_type: '120 L', details: 'T1 Canteen', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Wet' },
+    { id: 2, bin_no: 'BIN-D-002', bin_type: '240 L', details: 'Main Entrance', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
+    { id: 3, bin_no: 'BIN-S-003', bin_type: '120 L', details: 'Staff Canteen', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'Sanitary' },
+    { id: 4, bin_no: 'BIN-SC-004', bin_type: '660 L', details: 'Vehicle Service Area', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Special Care' },
+    { id: 5, bin_no: 'BIN-H-005', bin_type: '1100 L', details: 'Cargo Warehouse', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Hazardous' },
+    { id: 6, bin_no: 'BIN-E-006', bin_type: '240 L', details: 'Loading Bay', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '1', stream: 'E-Waste' },
+    { id: 7, bin_no: 'BIN-R-007', bin_type: '3000 L', details: 'Waste Yard', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '1', stream: 'Scrap' },
+    { id: 8, bin_no: 'BIN-W-008', bin_type: '5000 L', details: 'Security Gate', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Wet' },
+    { id: 9, bin_no: 'BIN-D-009', bin_type: '1100 L', details: 'Cargo Office', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Offline', bin_sensor: '0', stream: 'Dry' },
+    { id: 10, bin_no: 'BIN-S-010', bin_type: '660 L', details: 'Staff Residential Block A', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Sanitary' },
+    { id: 11, bin_no: 'BIN-H-011', bin_type: '120 L', details: 'Central Garden', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '0', stream: 'Hazardous' },
+    { id: 12, bin_no: 'BIN-SC-012', bin_type: '240 L', details: 'Maintenance Workshop', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Special Care' },
+    { id: 13, bin_no: 'BIN-D-013', bin_type: '240 L', details: 'Passenger Waiting Area', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
+    { id: 14, bin_no: 'BIN-S-014', bin_type: '120 L', details: 'Staff Parking Area', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Sanitary' },
+    { id: 15, bin_no: 'BIN-D-015', bin_type: '660 L', details: 'Security Camp', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Empty', bin_sensor: '1', stream: 'Dry' },
+    { id: 16, bin_no: 'BIN-R-016', bin_type: '1100 L', details: 'Waste Management Office', qrcode: 'WASTECH-BIN-QR', sensor_status: 'Filled', bin_sensor: '0', stream: 'Scrap' },
   ];
 
   const binAlerts = [
@@ -127,18 +131,22 @@ export function createSeed() {
   ];
 
   const routeStops = [
-    { id: 1, route_name: 'Terminal Loop A', area: 'T1 Arrivals', bin_location: 'Gate 3', bin_id: 1, start_time: '07:00', end_time: '07:30' },
-    { id: 2, route_name: 'Terminal Loop A', area: 'T1 Departures', bin_location: 'Check-in hall', bin_id: 2, start_time: '07:30', end_time: '08:00' },
-    { id: 3, route_name: 'Terminal Loop A', area: 'T1 Washrooms', bin_location: 'Level 1 WC', bin_id: 3, start_time: '08:00', end_time: '08:20' },
-    { id: 4, route_name: 'Terminal Loop A', area: 'T1 Canteen', bin_location: 'Staff canteen', bin_id: 8, start_time: '08:20', end_time: '08:50' },
-    { id: 5, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Bay 2', bin_id: 9, start_time: '09:00', end_time: '09:30' },
-    { id: 6, route_name: 'Cargo & Apron', area: 'Apron', bin_location: 'Stand 12', bin_id: 4, start_time: '09:30', end_time: '10:00' },
-    { id: 7, route_name: 'Cargo & Apron', area: 'Workshop', bin_location: 'Oil store', bin_id: 5, start_time: '10:00', end_time: '10:30' },
-    { id: 8, route_name: 'Cargo & Apron', area: 'IT Bay', bin_location: 'E-waste point', bin_id: 6, start_time: '10:30', end_time: '11:00' },
-    { id: 9, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Metal scrap', bin_id: 7, start_time: '11:00', end_time: '11:40' },
-    { id: 10, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Paint store', bin_id: 12, start_time: '11:40', end_time: '12:10' },
-    { id: 11, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Sanitary dock', bin_id: 10, start_time: '12:10', end_time: '12:40' },
-    { id: 12, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Hazard dock', bin_id: 11, start_time: '12:40', end_time: '13:10' },
+    { id: 1, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'T1 Canteen', bin_id: 1, start_time: '07:00', end_time: '07:20' },
+    { id: 2, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'Main Entrance', bin_id: 2, start_time: '07:20', end_time: '07:40' },
+    { id: 3, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'Staff Canteen', bin_id: 3, start_time: '07:40', end_time: '08:00' },
+    { id: 4, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'Security Gate', bin_id: 8, start_time: '08:00', end_time: '08:20' },
+    { id: 5, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'Passenger Waiting Area', bin_id: 13, start_time: '08:20', end_time: '08:40' },
+    { id: 6, route_name: 'Terminal Loop A', area: 'Terminal', bin_location: 'Staff Parking Area', bin_id: 14, start_time: '08:40', end_time: '09:00' },
+    { id: 7, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Cargo Office', bin_id: 9, start_time: '09:00', end_time: '09:20' },
+    { id: 8, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Vehicle Service Area', bin_id: 4, start_time: '09:20', end_time: '09:40' },
+    { id: 9, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Cargo Warehouse', bin_id: 5, start_time: '09:40', end_time: '10:00' },
+    { id: 10, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Loading Bay', bin_id: 6, start_time: '10:00', end_time: '10:20' },
+    { id: 11, route_name: 'Cargo & Apron', area: 'Cargo', bin_location: 'Security Camp', bin_id: 15, start_time: '10:20', end_time: '10:40' },
+    { id: 12, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Waste Yard', bin_id: 7, start_time: '11:00', end_time: '11:20' },
+    { id: 13, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Maintenance Workshop', bin_id: 12, start_time: '11:20', end_time: '11:40' },
+    { id: 14, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Staff Residential Block A', bin_id: 10, start_time: '11:40', end_time: '12:00' },
+    { id: 15, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Central Garden', bin_id: 11, start_time: '12:00', end_time: '12:20' },
+    { id: 16, route_name: 'Waste Yard Circuit', area: 'Yard', bin_location: 'Waste Management Office', bin_id: 16, start_time: '12:20', end_time: '12:40' },
   ];
 
   const works = [
@@ -150,26 +158,30 @@ export function createSeed() {
   ];
 
   const workLines = [
-    // Work 1 - mix of on time, delayed, missed
-    { id: 1, work_id: 1, bin_no: 'BIN-W-001', start_time: '07:00', end_time: '07:30', empty_time: '07:20' },
-    { id: 2, work_id: 1, bin_no: 'BIN-D-002', start_time: '07:30', end_time: '08:00', empty_time: '08:15' },
-    { id: 3, work_id: 1, bin_no: 'BIN-S-003', start_time: '08:00', end_time: '08:20', empty_time: null },
-    { id: 4, work_id: 1, bin_no: 'BIN-W-008', start_time: '08:20', end_time: '08:50', empty_time: '08:40' },
-    // Work 2
-    { id: 5, work_id: 2, bin_no: 'BIN-D-009', start_time: '09:00', end_time: '09:30', empty_time: '09:25' },
-    { id: 6, work_id: 2, bin_no: 'BIN-SC-004', start_time: '09:30', end_time: '10:00', empty_time: null },
-    { id: 7, work_id: 2, bin_no: 'BIN-H-005', start_time: '10:00', end_time: '10:30', empty_time: '10:45' },
-    { id: 8, work_id: 2, bin_no: 'BIN-E-006', start_time: '10:30', end_time: '11:00', empty_time: '10:50' },
-    // Work 3
-    { id: 9, work_id: 3, bin_no: 'BIN-R-007', start_time: '11:00', end_time: '11:40', empty_time: '11:30' },
-    { id: 10, work_id: 3, bin_no: 'BIN-SC-012', start_time: '11:40', end_time: '12:10', empty_time: '12:05' },
-    { id: 11, work_id: 3, bin_no: 'BIN-S-010', start_time: '12:10', end_time: '12:40', empty_time: '12:50' },
-    { id: 12, work_id: 3, bin_no: 'BIN-H-011', start_time: '12:40', end_time: '13:10', empty_time: null },
-    // Work 4
-    { id: 13, work_id: 4, bin_no: 'BIN-W-001', start_time: '16:00', end_time: '16:30', empty_time: '16:20' },
-    { id: 14, work_id: 4, bin_no: 'BIN-D-002', start_time: '16:30', end_time: '17:00', empty_time: null },
+    // Work 1 - Terminal Loop A
+    { id: 1, work_id: 1, bin_no: 'BIN-W-001', start_time: '07:00', end_time: '07:20', empty_time: '07:15' },
+    { id: 2, work_id: 1, bin_no: 'BIN-D-002', start_time: '07:20', end_time: '07:40', empty_time: '07:50' },
+    { id: 3, work_id: 1, bin_no: 'BIN-S-003', start_time: '07:40', end_time: '08:00', empty_time: null },
+    { id: 4, work_id: 1, bin_no: 'BIN-W-008', start_time: '08:00', end_time: '08:20', empty_time: '08:10' },
+    { id: 5, work_id: 1, bin_no: 'BIN-D-013', start_time: '08:20', end_time: '08:40', empty_time: '08:30' },
+    { id: 6, work_id: 1, bin_no: 'BIN-S-014', start_time: '08:40', end_time: '09:00', empty_time: '08:55' },
+    // Work 2 - Cargo & Apron
+    { id: 7, work_id: 2, bin_no: 'BIN-D-009', start_time: '09:00', end_time: '09:20', empty_time: '09:15' },
+    { id: 8, work_id: 2, bin_no: 'BIN-SC-004', start_time: '09:20', end_time: '09:40', empty_time: null },
+    { id: 9, work_id: 2, bin_no: 'BIN-H-005', start_time: '09:40', end_time: '10:00', empty_time: '10:10' },
+    { id: 10, work_id: 2, bin_no: 'BIN-E-006', start_time: '10:00', end_time: '10:20', empty_time: '10:15' },
+    { id: 11, work_id: 2, bin_no: 'BIN-D-015', start_time: '10:20', end_time: '10:40', empty_time: '10:30' },
+    // Work 3 - Waste Yard Circuit
+    { id: 12, work_id: 3, bin_no: 'BIN-R-007', start_time: '11:00', end_time: '11:20', empty_time: '11:15' },
+    { id: 13, work_id: 3, bin_no: 'BIN-SC-012', start_time: '11:20', end_time: '11:40', empty_time: '11:35' },
+    { id: 14, work_id: 3, bin_no: 'BIN-S-010', start_time: '11:40', end_time: '12:00', empty_time: '12:10' },
+    { id: 15, work_id: 3, bin_no: 'BIN-H-011', start_time: '12:00', end_time: '12:20', empty_time: null },
+    { id: 16, work_id: 3, bin_no: 'BIN-R-016', start_time: '12:20', end_time: '12:40', empty_time: '12:30' },
+    // Work 4 - evening Terminal Loop A
+    { id: 17, work_id: 4, bin_no: 'BIN-W-001', start_time: '16:00', end_time: '16:20', empty_time: '16:10' },
+    { id: 18, work_id: 4, bin_no: 'BIN-D-002', start_time: '16:20', end_time: '16:40', empty_time: null },
     // Work 5 yesterday
-    { id: 15, work_id: 5, bin_no: 'BIN-R-007', start_time: '11:00', end_time: '11:40', empty_time: '11:25' },
+    { id: 19, work_id: 5, bin_no: 'BIN-R-007', start_time: '11:00', end_time: '11:20', empty_time: '11:10' },
   ];
 
   const img = (n) => `https://placehold.co/600x400/png?text=${encodeURIComponent(n)}`;
@@ -202,20 +214,20 @@ export function createSeed() {
     { id: 17, category: 'Recyclable Industrial Scrap', stream: 'Clean plastic', color: '#64748b', examples: 'HDPE drums', rule: 'Metal, Clean cardboard, Wooden pallets, Clean plastic', is_active: 1 },
   ];
 
-  // Collection rows: for bin streams Wet/Dry use those names; for dashboard Wet/Dry kg sum by stream Wet/Dry
+  // Each collection is wet, or a dry subtype: plastic, cardboard, thermocol, other.
   const collections = [
-    { id: 1, collected_at: `${today} 08:30:00`, employee_name: 'Suresh Patel', route_name: 'Terminal Loop A', bin_no: 'BIN-W-001', category: 'Solid Waste (4-Stream)', stream: 'Wet', weight_kg: 42.5, result: 'Pass', work_id: 1 },
-    { id: 2, collected_at: `${today} 08:45:00`, employee_name: 'Lakshmi Devi', route_name: 'Terminal Loop A', bin_no: 'BIN-D-002', category: 'Solid Waste (4-Stream)', stream: 'Dry', weight_kg: 31.2, result: 'Pass', work_id: 1 },
-    { id: 3, collected_at: `${today} 09:10:00`, employee_name: 'Mohammed Irfan', route_name: 'Terminal Loop A', bin_no: 'BIN-S-003', category: 'Solid Waste (4-Stream)', stream: 'Sanitary', weight_kg: 8.4, result: 'Pass', work_id: 1 },
-    { id: 4, collected_at: `${today} 10:00:00`, employee_name: 'Suresh Patel', route_name: 'Cargo & Apron', bin_no: 'BIN-SC-004', category: 'Solid Waste (4-Stream)', stream: 'Special Care', weight_kg: 5.1, result: 'Pass', work_id: 2 },
-    { id: 5, collected_at: `${today} 11:20:00`, employee_name: 'Lakshmi Devi', route_name: 'Waste Yard Circuit', bin_no: 'BIN-E-006', category: 'E-Waste & Batteries', stream: 'IT hardware', weight_kg: 12.0, result: 'Pass', work_id: 3 },
-    { id: 6, collected_at: `${today} 11:45:00`, employee_name: 'Mohammed Irfan', route_name: 'Waste Yard Circuit', bin_no: 'BIN-R-007', category: 'Recyclable Industrial Scrap', stream: 'Metal', weight_kg: 55.0, result: 'Pass', work_id: 3 },
-    { id: 7, collected_at: `${today} 12:10:00`, employee_name: 'Suresh Patel', route_name: 'Waste Yard Circuit', bin_no: 'BIN-H-005', category: 'Hazardous Industrial Waste', stream: 'Used oil', weight_kg: 18.0, result: 'Pass', work_id: 3 },
-    { id: 8, collected_at: `${today} 12:30:00`, employee_name: 'Lakshmi Devi', route_name: 'Cargo & Apron', bin_no: 'BIN-D-009', category: 'Solid Waste (4-Stream)', stream: 'Dry', weight_kg: 9.8, result: 'Fail', work_id: 2 },
-    // Yesterday
-    { id: 9, collected_at: `${yesterday} 09:00:00`, employee_name: 'Suresh Patel', route_name: 'Terminal Loop A', bin_no: 'BIN-W-001', category: 'Solid Waste (4-Stream)', stream: 'Wet', weight_kg: 38.0, result: 'Pass', work_id: null },
-    { id: 10, collected_at: `${yesterday} 10:00:00`, employee_name: 'Lakshmi Devi', route_name: 'Cargo & Apron', bin_no: 'BIN-D-002', category: 'Solid Waste (4-Stream)', stream: 'Dry', weight_kg: 22.5, result: 'Pass', work_id: null },
-    { id: 11, collected_at: `${yesterday} 14:00:00`, employee_name: 'Mohammed Irfan', route_name: 'Waste Yard Circuit', bin_no: 'BIN-R-007', category: 'Recyclable Industrial Scrap', stream: 'Clean cardboard', weight_kg: 15.0, result: 'Pass', work_id: 5 },
+    { id: 1, collected_at: `${today} 08:30:00`, employee_name: 'Suresh Patel', route_name: 'Terminal Loop A', bin_no: 'BIN-W-001', category: 'Wet', type: 'Wet', subtype: 'Wet Waste', stream: 'Wet', weight_kg: 42.5, result: 'Pass', work_id: 1 },
+    { id: 2, collected_at: `${today} 08:45:00`, employee_name: 'Lakshmi Devi', route_name: 'Terminal Loop A', bin_no: 'BIN-D-002', category: 'Dry', type: 'Dry', subtype: 'Plastic', stream: 'Dry', weight_kg: 31.2, result: 'Pass', work_id: 1 },
+    { id: 3, collected_at: `${today} 09:10:00`, employee_name: 'Mohammed Irfan', route_name: 'Terminal Loop A', bin_no: 'BIN-S-003', category: 'Dry', type: 'Dry', subtype: 'Cardboard', stream: 'Dry', weight_kg: 8.4, result: 'Pass', work_id: 1 },
+    { id: 4, collected_at: `${today} 10:00:00`, employee_name: 'Suresh Patel', route_name: 'Cargo & Apron', bin_no: 'BIN-SC-004', category: 'Dry', type: 'Dry', subtype: 'Thermocol', stream: 'Dry', weight_kg: 5.1, result: 'Pass', work_id: 2 },
+    { id: 5, collected_at: `${today} 11:20:00`, employee_name: 'Lakshmi Devi', route_name: 'Waste Yard Circuit', bin_no: 'BIN-E-006', category: 'Dry', type: 'Dry', subtype: 'Other', stream: 'Dry', weight_kg: 12.0, result: 'Pass', work_id: 3 },
+    { id: 6, collected_at: `${today} 11:45:00`, employee_name: 'Mohammed Irfan', route_name: 'Waste Yard Circuit', bin_no: 'BIN-R-007', category: 'Dry', type: 'Dry', subtype: 'Cardboard', stream: 'Dry', weight_kg: 55.0, result: 'Pass', work_id: 3 },
+    { id: 7, collected_at: `${today} 12:10:00`, employee_name: 'Suresh Patel', route_name: 'Waste Yard Circuit', bin_no: 'BIN-H-005', category: 'Dry', type: 'Dry', subtype: 'Other', stream: 'Dry', weight_kg: 18.0, result: 'Pass', work_id: 3 },
+    { id: 8, collected_at: `${today} 12:30:00`, employee_name: 'Lakshmi Devi', route_name: 'Cargo & Apron', bin_no: 'BIN-D-009', category: 'Dry', type: 'Dry', subtype: 'Thermocol', stream: 'Dry', weight_kg: 9.8, result: 'Fail', work_id: 2 },
+    { id: 9, collected_at: `${yesterday} 09:00:00`, employee_name: 'Suresh Patel', route_name: 'Terminal Loop A', bin_no: 'BIN-W-001', category: 'Wet', type: 'Wet', subtype: 'Wet Waste', stream: 'Wet', weight_kg: 38.0, result: 'Pass', work_id: null },
+    { id: 10, collected_at: `${yesterday} 10:00:00`, employee_name: 'Lakshmi Devi', route_name: 'Cargo & Apron', bin_no: 'BIN-D-002', category: 'Dry', type: 'Dry', subtype: 'Plastic', stream: 'Dry', weight_kg: 22.5, result: 'Pass', work_id: null },
+    { id: 11, collected_at: `${yesterday} 14:00:00`, employee_name: 'Mohammed Irfan', route_name: 'Waste Yard Circuit', bin_no: 'BIN-R-007', category: 'Dry', type: 'Dry', subtype: 'Cardboard', stream: 'Dry', weight_kg: 15.0, result: 'Pass', work_id: 5 },
+    ...monthHistory(12),
   ];
 
   const hazardStore = [
@@ -266,8 +278,8 @@ export function createSeed() {
       id: 4,
       name: 'Waste Yard',
       areas: [
-        'Wet stream bay',
-        'Dry stream bay',
+        'Wet waste bay',
+        'Dry waste bay',
         'Hazardous store',
         'Scrap yard',
         'Other',
@@ -386,24 +398,58 @@ export function createSeed() {
     complaints,
     feedbackEntries,
     counters: {
-      bin: 12,
+      bin: 16,
       binAlert: 4,
       employee: 10,
       attendance: attId - 1,
       vehicle: 5,
       gps: gpsPoints.length,
       route: 3,
-      routeStop: 12,
+      routeStop: 16,
       work: 5,
-      workLine: 15,
+      workLine: 19,
       inspection: 5,
       segStream: 17,
-      collection: 11,
+      collection: collections.length,
       hazard: 3,
       complaint: 3,
       feedback: 2,
     },
   };
+}
+
+function monthHistory(startId) {
+  const pattern = [
+    { type: 'Wet', subtype: 'Wet Waste', stream: 'Wet', category: 'Wet', base: 34, bin_no: 'BIN-W-001', route_name: 'Terminal Loop A', hour: '08:15:00' },
+    { type: 'Dry', subtype: 'Plastic', stream: 'Dry', category: 'Dry', base: 24, bin_no: 'BIN-D-002', route_name: 'Terminal Loop A', hour: '09:05:00' },
+    { type: 'Dry', subtype: 'Cardboard', stream: 'Dry', category: 'Dry', base: 16, bin_no: 'BIN-D-013', route_name: 'Terminal Loop A', hour: '10:20:00' },
+    { type: 'Dry', subtype: 'Thermocol', stream: 'Dry', category: 'Dry', base: 7, bin_no: 'BIN-SC-004', route_name: 'Cargo & Apron', hour: '11:10:00' },
+    { type: 'Dry', subtype: 'Other', stream: 'Dry', category: 'Dry', base: 12, bin_no: 'BIN-R-007', route_name: 'Waste Yard Circuit', hour: '14:25:00' },
+  ];
+  const names = ['Suresh Patel', 'Lakshmi Devi', 'Mohammed Irfan'];
+  const rows = [];
+  let id = startId;
+  for (let dayOffset = 2; dayOffset <= 40; dayOffset += 1) {
+    const day = daysAgo(dayOffset);
+    pattern.forEach((item, index) => {
+      const wave = 0.72 + ((dayOffset * 3 + index * 5) % 8) / 10;
+      rows.push({
+        id: id++,
+        collected_at: `${day} ${item.hour}`,
+        employee_name: names[(dayOffset + index) % names.length],
+        route_name: item.route_name,
+        bin_no: item.bin_no,
+        category: item.category,
+        type: item.type,
+        subtype: item.subtype,
+        stream: item.stream,
+        weight_kg: Math.round(item.base * wave * 10) / 10,
+        result: (dayOffset + index) % 13 === 0 ? 'Fail' : 'Pass',
+        work_id: null,
+      });
+    });
+  }
+  return rows;
 }
 
 function weekdayOf(dateStr) {

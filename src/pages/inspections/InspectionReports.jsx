@@ -5,7 +5,6 @@ import {
   getBin,
   todayStr,
 } from '../../data/api';
-import StreamDot from '../../components/StreamDot';
 import { downloadXlsx } from '../../utils/download';
 import LoadingBlock from '../../components/LoadingBlock';
 import PageHeader from '../../components/PageHeader';
@@ -40,7 +39,7 @@ export default function InspectionReports() {
           'Inspection Time': r.inspection_time,
           'Complete Time': r.complete_time || '-',
           Status: r.status === '0' ? 'Pending' : 'Completed',
-          Stream: bin?.stream || '-',
+          Location: bin?.location || '-',
           'Complaint Image': r.attachment || '',
           'Before Image': r.proof_image_before || '',
           'After Image': r.proof_image_complete || '',
@@ -69,7 +68,7 @@ export default function InspectionReports() {
                   <th>Date</th>
                   <th>Inspection Time</th>
                   <th>Completed at</th>
-                  <th>Stream</th>
+                  <th>Location</th>
                   <th>Supervisor</th>
                   <th>Team</th>
                   <th>Photos</th>
@@ -93,7 +92,7 @@ export default function InspectionReports() {
                         <td>{r.inspection_date}</td>
                         <td>{r.inspection_time}</td>
                         <td>{r.complete_time || '-'}</td>
-                        <td>{bin ? <StreamDot stream={bin.stream} /> : '-'}</td>
+                        <td>{bin?.location || '-'}</td>
                         <td>{r.supervisor}</td>
                         <td>
                           {`${r.driver_name}, ${getEmployeeName(r.binHandler1_id)}, ${getEmployeeName(r.binHandler2_id)}, ${getEmployeeName(r.binHandler3_id)}`}

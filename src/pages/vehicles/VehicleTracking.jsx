@@ -6,8 +6,8 @@ import {
   SkipBack, SkipForward, Truck,
 } from 'lucide-react';
 import MapView from '../../components/MapView';
-import { getVehicles, todayStr } from '../../data/api';
-import { getDemoFleetRoute } from '../../data/demoFleet';
+import { getBins, getRouteStops, getVehicles, todayStr } from '../../data/api';
+import { binsOnDemoRoute, getDemoFleetRoute } from '../../data/demoFleet';
 import {
   getGpsCoordinates, getGpsStatus, resolveTrackedVehicle, useFleetTelemetry, useVehicleGpsHistory,
   vehicleTrackingUrl,
@@ -159,7 +159,10 @@ function TrackingWorkspace({ vehicle }) {
     }
     return routePoints.map(getGpsCoordinates).filter(Boolean);
   }, [hasTrail, mode, playbackPoint, routePoints, selectedPoint, showTrail]);
-  const roadRoutes = demoRoute ? [{ id: vehicle.id, positions: demoRoute.positions }] : EMPTY_ROWS;
+  const roadRoutes = demoRoute ? [{ id: vehicle.id, positions: demoRoute.positions, colors: demoRoute.colors }] : EMPTY_ROWS;
+  const routeBins = demoRoute
+    ? binsOnDemoRoute(demoRoute, getRouteStops(demoRoute.collectionRoute), getBins())
+    : EMPTY_ROWS;
   const markers = (() => {
     const position = demoLive ? demoRoute.positionNow() : getGpsCoordinates(currentPoint);
     if (!position) return [];
@@ -435,6 +438,7 @@ function TrackingWorkspace({ vehicle }) {
             activeId={vehicle.id}
             trail={trail}
             roadRoutes={roadRoutes}
+            bins={routeBins}
             playing={demoLive && demoLivePlaying}
             streetToggle
             follow={mode === 'latest' ? demoLivePlaying || liveOnline : mode === 'replay'}
@@ -450,7 +454,7 @@ function TrackingWorkspace({ vehicle }) {
         {demoRoute && (
           <div className="tracking-route-chip" role="status">
             <Route size={14} aria-hidden="true" />
-            <span><strong>{demoRoute.name}</strong> · {demoRoute.roadType}</span>
+            <span><strong>{demoRoute.collectionRoute}</strong> · {demoRoute.name}</span>
           </div>
         )}
 

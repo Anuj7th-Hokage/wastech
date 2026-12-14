@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { getBin, getBinAlerts, todayStr } from '../../data/api';
+import { getBin, getBinAlerts, getCollectionsReport, todayStr } from '../../data/api';
 import { to12Hour } from '../../utils/dates';
-import StreamDot from '../../components/StreamDot';
+import { collectionSubtype, collectionType, DRY_SUBTYPES, WET_TYPE } from '../../utils/wasteTypes';
 import LoadingBlock from '../../components/LoadingBlock';
 import PageHeader from '../../components/PageHeader';
 import ReportFilters, { ReportDateField } from '../../components/ReportFilters';
 import { useDelayedLoad } from '../../utils/useDelayedLoad';
+import './BinReport.css';
+
+const weightFormat = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export default function BinReport() {
   const { id } = useParams();
@@ -14,11 +17,28 @@ export default function BinReport() {
   const bin = getBin(id);
   const binNo = params.get('bin_no') || bin?.bin_no || '';
   const [date, setDate] = useState(todayStr());
+  const [appliedDate, setAppliedDate] = useState(todayStr());
   const [rows, setRows] = useState([]);
   const { loading, run } = useDelayedLoad();
+  const collected = useMemo(() => {
+    const totals = { wet: 0, dry: Object.fromEntries(DRY_SUBTYPES.map((name) => [name, 0])) };
+    getCollectionsReport({ from: appliedDate, to: appliedDate })
+      .filter((row) => row.bin_no === binNo)
+      .forEach((row) => {
+        const kg = Number(row.weight_kg) || 0;
+        if (collectionType(row) === WET_TYPE) totals.wet += kg;
+        else totals.dry[collectionSubtype(row)] += kg;
+      });
+    totals.dryTotal = DRY_SUBTYPES.reduce((sum, name) => sum + totals.dry[name], 0);
+    return totals;
+  }, [appliedDate, binNo]);
 
   const load = (d = date) => {
-    run(() => setRows(getBinAlerts(id, d || todayStr())));
+    const day = d || todayStr();
+    run(() => {
+      setRows(getBinAlerts(id, day));
+      setAppliedDate(day);
+    });
   };
 
   useEffect(() => {
@@ -30,10 +50,34 @@ export default function BinReport() {
     <div>
       <PageHeader
         title="Bin alerts"
-        description={<span className="record-actions">{binNo} {bin?.stream && <><span aria-hidden="true">·</span><StreamDot stream={bin.stream} /></>}</span>}
+        description={[binNo, bin?.location].filter(Boolean).join(' · ')}
         backTo="/bins"
         backLabel="Bin management"
       />
+      <section className="card bin-types" aria-labelledby="bin-types-title">
+        <h2 id="bin-types-title">Collected waste</h2>
+        <div className="bin-type-block">
+          <div className="bin-type-head">
+            <h3>Wet</h3>
+            <strong>{weightFormat.format(collected.wet)} kg</strong>
+          </div>
+          <p>Wet Waste</p>
+        </div>
+        <div className="bin-type-block">
+          <div className="bin-type-head">
+            <h3>Dry</h3>
+            <strong>{weightFormat.format(collected.dryTotal)} kg</strong>
+          </div>
+          <ul className="bin-subtype-list">
+            {DRY_SUBTYPES.map((name) => (
+              <li key={name}>
+                <span>{name}</span>
+                <span>{weightFormat.format(collected.dry[name])} kg</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <ReportFilters onApply={load} loading={loading}>
         <ReportDateField value={date} onChange={setDate} />
       </ReportFilters>

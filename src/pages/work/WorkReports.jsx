@@ -29,7 +29,6 @@ export default function WorkReports() {
         'Sr. No.': i + 1,
         Team: `${r.driver}, ${r.binHandler_1}, ${r.binHandler_2}, ${r.binHandler_3}`,
         Supervisor: r.supervisor,
-        Title: r.title,
         Date: r.date,
         Status: r.status === '0' ? 'Not Completed' : 'Completed',
         Route: r.route,
@@ -39,7 +38,7 @@ export default function WorkReports() {
 
   return (
     <div>
-      <PageHeader title="Work reports" description="Collection runs and route checklists" />
+      <PageHeader title="Work reports" description="Route checklists and clearance status" />
       <ReportFilters onApply={load} onExcel={download} loading={loading}>
         <ReportDateField value={date} onChange={setDate} />
       </ReportFilters>
@@ -47,12 +46,11 @@ export default function WorkReports() {
         {loading ? (
           <LoadingBlock />
         ) : (
-          <div className="table-wrap" tabIndex={0} role="region" aria-label="Collection work reports">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Work reports">
             <table className="table">
               <thead>
                 <tr>
                   <th>Sr. No.</th>
-                  <th>Collection run</th>
                   <th>Route</th>
                   <th>Status</th>
                   <th>Date</th>
@@ -63,7 +61,7 @@ export default function WorkReports() {
               </thead>
               <tbody>
                 {rows.length === 0 ? (
-                  <tr><td colSpan={8} className="empty-cell">No collection runs on this date.</td></tr>
+                  <tr><td colSpan={7} className="empty-cell">No work reports on this date.</td></tr>
                 ) : (
                   rows.map((r, i) => {
                     const q = new URLSearchParams({
@@ -79,8 +77,7 @@ export default function WorkReports() {
                     return (
                       <tr key={r.id}>
                         <td>{i + 1}</td>
-                        <td className="record-name">{r.title}</td>
-                        <td>{r.route}</td>
+                        <td className="record-name">{r.route}</td>
                         <td>
                           <span className={`ops-status ${r.status === '0' ? 'is-attention' : 'is-online'}`}>
                             {r.status === '0' ? 'In progress' : 'Completed'}

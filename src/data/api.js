@@ -9,6 +9,7 @@ import {
   dateInRange,
 } from '../utils/dates';
 import { PRESENT_DESIGNATIONS, STREAM_ORDER } from '../utils/streams';
+import { collectionSubtype, collectionType, DRY_SUBTYPES, WET_TYPE } from '../utils/wasteTypes';
 
 let db = createSeed();
 
@@ -19,6 +20,14 @@ function nextId(key) {
 
 function clone(v) {
   return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+}
+
+function placeForBin(bin) {
+  const stop = db.routeStops.find((s) => Number(s.bin_id) === Number(bin.id));
+  return {
+    route_name: bin.route_name || stop?.route_name || null,
+    location: bin.location || stop?.bin_location || bin.details || '',
+  };
 }
 
 export function resetDb() {
@@ -44,20 +53,17 @@ export function getBins(filter = 'All') {
   if (filter && filter !== 'All') {
     list = list.filter((b) => b.bin_sensor === '1' && b.sensor_status === filter);
   }
-  // Prefer bin.route_name; fall back to the route stop that references this bin.
-  return list.map((b) => {
-    if (b.route_name) return b;
-    const stop = db.routeStops.find((s) => Number(s.bin_id) === Number(b.id));
-    return { ...b, route_name: stop?.route_name || null };
-  });
+  return list.map((b) => ({ ...b, ...placeForBin(b) }));
 }
 
 export function getBin(id) {
-  return clone(db.bins.find((b) => b.id === Number(id)));
+  const bin = db.bins.find((b) => b.id === Number(id));
+  return bin ? clone({ ...bin, ...placeForBin(bin) }) : undefined;
 }
 
 export function getBinByNo(binNo) {
-  return clone(db.bins.find((b) => b.bin_no === binNo));
+  const bin = db.bins.find((b) => b.bin_no === binNo);
+  return bin ? clone({ ...bin, ...placeForBin(bin) }) : undefined;
 }
 
 export function addBin(data) {
@@ -69,7 +75,7 @@ export function addBin(data) {
     qrcode: null,
     sensor_status: 'Empty',
     bin_sensor: '1',
-    stream: data.stream,
+    location: data.location || '',
     route_name: data.route_name || null,
   };
   db.bins.push(bin);
@@ -79,7 +85,7 @@ export function addBin(data) {
       id: nextId('routeStop'),
       route_name: data.route_name,
       area: data.area || 'General',
-      bin_location: data.bin_location || data.details || data.bin_no,
+      bin_location: data.location || data.details || data.bin_no,
       bin_id: bin.id,
       start_time: data.start_time || '09:00',
       end_time: data.end_time || '09:30',
@@ -95,9 +101,11 @@ export function updateBin(id, data) {
     bin_no: data.bin_no,
     bin_type: data.bin_type,
     details: data.details || '',
-    stream: data.stream,
+    location: data.location || '',
   });
-  return clone(bin);
+  const stop = db.routeStops.find((s) => Number(s.bin_id) === Number(id));
+  if (stop && data.location) stop.bin_location = data.location;
+  return clone({ ...bin, ...placeForBin(bin) });
 }
 
 export function deleteBin(id) {
@@ -543,25 +551,29 @@ export function getCollections({ date, route, category } = {}) {
   return clone(list);
 }
 
-export function getCollectionsReport({ from, to, route, category } = {}) {
+export function getCollectionsReport({ from, to, route, category, type } = {}) {
   let list = db.collections.filter((c) => {
     const d = calendarDateFromTs(c.collected_at);
     return dateInRange(d, from, to);
   });
   if (route && route !== 'All') list = list.filter((c) => c.route_name === route);
   if (category && category !== 'All') list = list.filter((c) => c.category === category);
+  if (type && type !== 'All') list = list.filter((c) => collectionType(c) === type);
   return clone(list);
 }
 
 export function getTodaySegregationSummary() {
   const today = todayStr();
   const cols = db.collections.filter((c) => calendarDateFromTs(c.collected_at) === today);
-  const wet = cols.filter((c) => c.stream === 'Wet').reduce((s, c) => s + Number(c.weight_kg), 0);
-  const dry = cols.filter((c) => c.stream === 'Dry').reduce((s, c) => s + Number(c.weight_kg), 0);
-  const hazard = db.hazardStore.filter((h) => !h.removed_on);
-  const inStore = hazard.filter((h) => wholeDaysBetween(h.stored_on) < 90).length;
-  const overdue = hazard.filter((h) => wholeDaysBetween(h.stored_on) >= 90).length;
-  return { wet, dry, inStore, overdue };
+  const subtypes = Object.fromEntries(DRY_SUBTYPES.map((name) => [name, 0]));
+  let wet = 0;
+  cols.forEach((row) => {
+    const kg = Number(row.weight_kg) || 0;
+    if (collectionType(row) === WET_TYPE) wet += kg;
+    else subtypes[collectionSubtype(row)] += kg;
+  });
+  const dry = DRY_SUBTYPES.reduce((sum, name) => sum + subtypes[name], 0);
+  return { wet, dry, subtypes };
 }
 
 export function getHazardStore(showRemoved = false) {

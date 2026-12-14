@@ -18,6 +18,7 @@ const streetTiles = {
 };
 
 const truckGlyph = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5h13v11h-13zM14.5 9h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2.25"/><circle cx="18.5" cy="17.5" r="2.25"/></svg>';
+const binGlyph = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>';
 
 function vehicleIcon(online, active, tone) {
   const size = active ? 38 : 32;
@@ -29,6 +30,22 @@ function vehicleIcon(online, active, tone) {
     popupAnchor: [0, -size / 2],
   });
 }
+
+function binIcon(status) {
+  return L.divIcon({
+    className: `ops-map-marker ops-map-bin is-${status}`,
+    html: `<span class="ops-map-marker-pin">${binGlyph}</span>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+    popupAnchor: [0, -12],
+  });
+}
+
+const binIcons = {
+  Filled: binIcon('filled'),
+  Empty: binIcon('empty'),
+  Offline: binIcon('offline'),
+};
 
 const icons = {
   regular: vehicleIcon(false, false),
@@ -211,6 +228,31 @@ function Basemap({ layer, showRoadCredit, onUnavailable }) {
   );
 }
 
+function BinMarker({ bin }) {
+  return (
+    <Marker
+      position={bin.position}
+      icon={binIcons[bin.status] || binIcons.Offline}
+      alt={bin.title}
+      title={bin.title}
+      zIndexOffset={20}
+    >
+      <Popup minWidth={160}>
+        <div className="ops-map-popup">
+          <strong>{bin.title}</strong>
+          {bin.subtitle && <span>{bin.subtitle}</span>}
+          <span>{bin.status} bin</span>
+          {bin.href && <Link to={bin.href}>View bin</Link>}
+        </div>
+      </Popup>
+    </Marker>
+  );
+}
+
+function routeStroke(route, layer) {
+  return route.colors?.[layer] || (layer === 'satellite' ? '#86efac' : '#059669');
+}
+
 function Navigation({ onReset }) {
   const map = useMap();
 
@@ -241,6 +283,7 @@ export default function MapView({
   focusKey,
   motionDuration = 0,
   roadRoutes = noPoints,
+  bins = noPoints,
   playing = false,
   streetToggle = false,
   compact = false,
@@ -299,16 +342,24 @@ export default function MapView({
         />
         {roadRoutes.map((route) => (
           <Polyline
+            key={`${route.id}-halo`}
+            positions={route.positions}
+            pathOptions={{ color: '#fff', weight: 7, opacity: 0.82, interactive: false }}
+          />
+        ))}
+        {roadRoutes.map((route) => (
+          <Polyline
             key={route.id}
             positions={route.positions}
             pathOptions={{
-              color: layer === 'satellite' ? '#86efac' : '#059669',
-              weight: 3,
-              opacity: 0.8,
+              color: routeStroke(route, layer),
+              weight: 4,
+              opacity: 1,
               interactive: false,
             }}
           />
         ))}
+        {bins.map((bin) => <BinMarker key={`bin-${bin.id}`} bin={bin} />)}
         {trail.length > 1 && (
           <>
             <Polyline positions={trail} pathOptions={{ color: '#fff', weight: 7, opacity: 0.84, interactive: false }} />
@@ -333,6 +384,13 @@ export default function MapView({
           <button type="button" aria-pressed={layer === 'street'} onClick={() => chooseLayer('street')}>Streets</button>
         </div>
       ) : <span className="ops-map-satellite-label">Satellite</span>}
+      {bins.length > 0 && (
+        <ul className="ops-map-legend" aria-label="Bin status">
+          <li><i className="is-filled" />Filled</li>
+          <li><i className="is-empty" />Empty</li>
+          <li><i className="is-offline" />Offline</li>
+        </ul>
+      )}
       {(unavailable || fellBack) && (
         <div className="ops-map-unavailable" role="status">
           <WifiOff size={15} aria-hidden="true" />

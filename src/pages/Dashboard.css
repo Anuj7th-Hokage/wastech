@@ -230,6 +230,10 @@
   text-decoration: none;
 }
 
+.dashboard-fleet-vehicle.fleet-tone-teal { box-shadow: inset 3px 0 0 #0f766e; }
+.dashboard-fleet-vehicle.fleet-tone-blue { box-shadow: inset 3px 0 0 #1d4ed8; }
+.dashboard-fleet-vehicle.fleet-tone-violet { box-shadow: inset 3px 0 0 #7e22ce; }
+
 .dashboard-fleet-vehicle-icon {
   display: grid;
   width: 28px;

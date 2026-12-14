@@ -1,7 +1,7 @@
-// Three distinct Hyderabad airport road circuits (OpenStreetMap / OSRM geometry).
-// Vehicle 2 — Terminal parking roads (west loop)
-// Vehicle 3 — Departure / approach corridor (east–west spine)
-// Vehicle 5 — Outer service / access roads (far-east loop)
+// Three separate Hyderabad airport road circuits (OpenStreetMap / OSRM geometry).
+// Vehicle 2 — Terminal parking roads (west loop) · Terminal Loop A
+// Vehicle 3 — Departure / approach corridor (middle loop) · Cargo & Apron
+// Vehicle 5 — Outer service / access roads (east loop) · Waste Yard Circuit
 const terminalParking = [
   [17.242117, 78.430201], [17.242073, 78.430393], [17.241962, 78.430523],
   [17.241113, 78.430935], [17.241036, 78.431013], [17.240915, 78.43134],
@@ -22,18 +22,11 @@ const terminalParking = [
 const departureCorridor = [
   [17.240982, 78.43502], [17.241074, 78.43511], [17.240945, 78.435229],
   [17.240964, 78.43821], [17.241054, 78.442778], [17.241026, 78.44442],
-  [17.240934, 78.445505], [17.240598, 78.447683], [17.240615, 78.447793],
-  [17.240757, 78.448044], [17.240803, 78.448218], [17.240791, 78.448308],
-  [17.240709, 78.44845], [17.240586, 78.448528], [17.240488, 78.448544],
-  [17.240389, 78.448527], [17.240241, 78.448416], [17.240176, 78.448237],
-  [17.240185, 78.448133], [17.240225, 78.448038], [17.240417, 78.44782],
-  [17.24048, 78.447682], [17.240819, 78.44549], [17.240911, 78.444414],
-  [17.240944, 78.443358], [17.240801, 78.433154], [17.240692, 78.432907],
-  [17.240577, 78.432786], [17.24054, 78.432666], [17.240579, 78.432446],
-  [17.240673, 78.432342], [17.240815, 78.432283], [17.241083, 78.43234],
-  [17.241197, 78.43253], [17.241206, 78.432624], [17.241192, 78.432739],
-  [17.241123, 78.432845], [17.240954, 78.432986], [17.240917, 78.433166],
-  [17.240942, 78.434981], [17.240982, 78.43502],
+  [17.240934, 78.445505], [17.24076, 78.44612], [17.24055, 78.44628],
+  [17.24042, 78.44595], [17.2405, 78.44555], [17.240819, 78.44549],
+  [17.240911, 78.444414], [17.240944, 78.443358], [17.2409, 78.44105],
+  [17.24087, 78.4382], [17.24086, 78.43615], [17.2409, 78.43522],
+  [17.240982, 78.43502],
 ];
 
 const outerService = [
@@ -63,7 +56,13 @@ const outerService = [
 
 const simulationStartedAt = typeof performance === 'undefined' ? 0 : performance.now();
 
-function route(name, roadType, tone, positions, animationSpeed, offset, reportedSpeed, addresses) {
+const routeColors = {
+  teal: { satellite: '#5eead4', street: '#0f766e' },
+  blue: { satellite: '#38bdf8', street: '#1d4ed8' },
+  violet: { satellite: '#d8b4fe', street: '#7e22ce' },
+};
+
+function route(name, roadType, tone, positions, animationSpeed, offset, reportedSpeed, addresses, collectionRoute) {
   const metresPerDegree = 111_195;
   const toRadians = Math.PI / 180;
   const distances = [0];
@@ -91,20 +90,27 @@ function route(name, roadType, tone, positions, animationSpeed, offset, reported
     return positionAt(elapsedNow());
   }
 
+  function pointAtDistance(distance) {
+    if (!length) return positions[0];
+    const end = distances.findIndex((value) => value >= distance);
+    const index = end <= 0 ? 1 : end;
+    const span = distances[index] - distances[index - 1];
+    const fraction = span === 0 ? 0 : (distance - distances[index - 1]) / span;
+    return positions[index - 1].map(
+      (value, dimension) => value + fraction * (positions[index][dimension] - value)
+    );
+  }
+
+  function pointAlong(fraction) {
+    const clamped = Math.min(1, Math.max(0, fraction));
+    return pointAtDistance(clamped * length);
+  }
+
   function samplePositions(count) {
     const samples = [];
     for (let i = 0; i < count; i++) {
-      const distance = (i / Math.max(1, count - 1)) * length;
-      const end = distances.findIndex((value) => value >= distance);
-      const index = end <= 0 ? 1 : end;
-      const fraction = distances[index] === distances[index - 1]
-        ? 0
-        : (distance - distances[index - 1]) / (distances[index] - distances[index - 1]);
-      const position = positions[index - 1].map(
-        (value, dimension) => value + fraction * (positions[index][dimension] - value)
-      );
       samples.push({
-        position,
+        position: pointAtDistance((i / Math.max(1, count - 1)) * length),
         address: addresses[i % addresses.length],
       });
     }
@@ -115,10 +121,13 @@ function route(name, roadType, tone, positions, animationSpeed, offset, reported
     name,
     roadType,
     tone,
+    colors: routeColors[tone],
+    collectionRoute,
     positions,
     positionAt,
     positionNow,
     elapsedNow,
+    pointAlong,
     reportedSpeed,
     addresses,
     samplePositions,
@@ -135,7 +144,8 @@ const routesByVehicle = new Map([
     48,
     120,
     22,
-    ['T2 Parking Approach', 'Terminal 1 Approach', 'T2 Parking Loop', 'Staff Canteen Road', 'Terminal Exit']
+    ['T2 Parking Approach', 'Terminal 1 Approach', 'T2 Parking Loop', 'Staff Canteen Road', 'Terminal Exit'],
+    'Terminal Loop A',
   )],
   [3, route(
     'Departure corridor',
@@ -145,7 +155,8 @@ const routesByVehicle = new Map([
     58,
     900,
     32,
-    ['RGIA Departure Rd', 'RGIA Approach Rd', 'T1 Approach', 'Cargo Gate Link', 'Departure Spine']
+    ['RGIA Departure Rd', 'RGIA Approach Rd', 'Cargo Gate Link', 'Departure Spine', 'Cargo Return'],
+    'Cargo & Apron',
   )],
   [5, route(
     'Outer service road',
@@ -155,9 +166,27 @@ const routesByVehicle = new Map([
     52,
     400,
     26,
-    ['Outer Access Rd', 'Service Perimeter', 'Cargo East Gate', 'Scrap Yard Link', 'Airport Ring Road']
+    ['Outer Access Rd', 'Service Perimeter', 'Cargo East Gate', 'Scrap Yard Link', 'Airport Ring Road'],
+    'Waste Yard Circuit',
   )],
 ]);
+
+export function binsOnDemoRoute(route, stops, bins) {
+  if (!route?.pointAlong || !stops?.length || !bins?.length) return [];
+  const byId = new Map(bins.map((bin) => [Number(bin.id), bin]));
+  return stops.flatMap((stop, index) => {
+    const bin = byId.get(Number(stop.bin_id));
+    if (!bin) return [];
+    return [{
+      id: bin.id,
+      position: route.pointAlong((index + 0.5) / stops.length),
+      title: stop.bin_location || bin.location || 'Bin',
+      subtitle: stop.area || '',
+      status: bin.sensor_status || 'Offline',
+      href: `/bins/${bin.id}/report?bin_no=${encodeURIComponent(bin.bin_no)}`,
+    }];
+  });
+}
 
 export function getDemoFleetRoute(vehicleId) {
   return routesByVehicle.get(Number(vehicleId));

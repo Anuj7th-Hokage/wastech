@@ -9,7 +9,6 @@ import {
   getBin,
 } from '../../data/api';
 import { isAdmin } from '../../data/session';
-import StreamDot from '../../components/StreamDot';
 import Modal from '../../components/Modal';
 import SuccessDialog from '../../components/SuccessDialog';
 import DeleteDialog from '../../components/DeleteDialog';
@@ -90,14 +89,13 @@ export default function RouteDetails() {
                 <th>Area</th>
                 <th>Bin Location</th>
                 <th>Bin No.</th>
-                <th>Stream</th>
                 <th>Estimated Time</th>
                 {admin ? <th>Action</th> : null}
               </tr>
             </thead>
             <tbody>
               {rows.length === 0 ? (
-                <tr><td colSpan={admin ? 7 : 6} className="empty-cell">No stops scheduled for this route.</td></tr>
+                <tr><td colSpan={admin ? 6 : 5} className="empty-cell">No stops scheduled for this route.</td></tr>
               ) : (
                 rows.map((s, i) => {
                   const bin = getBin(s.bin_id);
@@ -107,7 +105,6 @@ export default function RouteDetails() {
                       <td className="record-name">{s.area}</td>
                       <td>{s.bin_location}</td>
                       <td>{bin?.bin_no || '-'}</td>
-                      <td><StreamDot stream={bin?.stream} /></td>
                       <td>{s.start_time} to {s.end_time}</td>
                       {admin ? (
                         <td>
@@ -143,7 +140,7 @@ export default function RouteDetails() {
             <select id="stop-bin" className="form-control" value={form.bin_id} required onChange={(e) => setForm({ ...form, bin_id: e.target.value })}>
               <option value="">Select a bin</option>
               {bins.map((b) => (
-                <option key={b.id} value={b.id}>{b.bin_no} · {b.stream}</option>
+                <option key={b.id} value={b.id}>{b.bin_no}{b.location ? ` · ${b.location}` : ''}</option>
               ))}
             </select>
           </div>

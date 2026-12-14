@@ -97,9 +97,24 @@
   line-height: 1.15;
 }
 
+.waste-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.waste-period-input {
+  width: auto;
+  min-height: 35px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
 .collection-chart-plot {
   position: relative;
-  height: 183px;
+  height: 210px;
 }
 
 .collection-chart-empty {
@@ -116,29 +131,35 @@
 }
 
 .collection-chart-footer {
-  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
   margin-top: 9px;
   border-top: 1px solid var(--ops-border);
 }
 
-.collection-chart-key {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: inline-flex;
+.waste-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   min-height: 36px;
   align-items: center;
-  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--ops-muted);
   font-size: 0.73rem;
-  font-weight: 550;
+  font-weight: 600;
 }
 
-.collection-chart-key i {
+.waste-legend i {
+  display: inline-block;
   width: 9px;
   height: 9px;
+  margin-right: 5px;
   border-radius: 3px;
-  background: var(--ops-accent);
 }
 
 .collection-chart-values summary {

@@ -7,7 +7,6 @@ import {
   getCollectionsForWork,
   getBinByNo,
 } from '../../data/api';
-import StreamDot from '../../components/StreamDot';
 import PageHeader from '../../components/PageHeader';
 import { downloadXlsx, jsPDF, autoTable } from '../../utils/download';
 
@@ -74,7 +73,7 @@ export default function WorkRouteChecklist() {
     const bin = getBinByNo(l.bin_no);
     return {
       ...l,
-      stream: bin?.stream || '-',
+      location: bin?.location || '—',
       timing: `${l.start_time} to ${l.end_time}`,
       executed: l.empty_time || '-',
     };
@@ -87,7 +86,7 @@ export default function WorkRouteChecklist() {
         'Sr. No.': i + 1,
         Route: routeName,
         'Bin No.': r.bin_no,
-        Stream: r.stream,
+        Location: r.location,
         Timing: r.timing,
         'Executed Timing': r.executed,
       }))
@@ -122,12 +121,12 @@ export default function WorkRouteChecklist() {
     y += 6;
     autoTable(doc, {
       startY: y + 4,
-      head: [['S.NO', 'ROUTE', 'BIN NO', 'STREAM', 'TIMING', 'EXECUTED TIMING']],
+      head: [['S.NO', 'ROUTE', 'BIN NO', 'LOCATION', 'TIMING', 'EXECUTED TIMING']],
       body: tableRows.map((r, i) => [
         i + 1,
         routeName,
         r.bin_no,
-        r.stream,
+        r.location,
         r.timing,
         r.executed,
       ]),
@@ -179,7 +178,7 @@ export default function WorkRouteChecklist() {
                 <th>Sr. No.</th>
                 <th>Route</th>
                 <th>Bin No.</th>
-                <th>Stream</th>
+                <th>Location</th>
                 <th>Timing</th>
                 <th>Executed Timing</th>
               </tr>
@@ -193,7 +192,7 @@ export default function WorkRouteChecklist() {
                     <td>{i + 1}</td>
                     <td>{routeName}</td>
                     <td>{r.bin_no}</td>
-                    <td><StreamDot stream={r.stream} /></td>
+                    <td>{r.location}</td>
                     <td>{r.timing}</td>
                     <td>{r.executed}</td>
                   </tr>

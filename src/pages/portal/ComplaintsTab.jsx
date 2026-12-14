@@ -40,7 +40,7 @@ export default function ComplaintsTab() {
                   <th>Location</th>
                   <th>Area</th>
                   <th>Contact</th>
-                  <th>Submitted</th>
+                  <th>Action done on</th>
                   <th>Details</th>
                   <th>Action</th>
                 </tr>
@@ -60,7 +60,7 @@ export default function ComplaintsTab() {
                         <div>{row.email}</div>
                         <div className="portal-detail">{row.mobileNumber || '—'}</div>
                       </td>
-                      <td>{row.createdAt}</td>
+                      <td>{row.completedAt || '—'}</td>
                       <td>
                         <div className="portal-detail">{row.description}</div>
                         {row.photoUrl ? (
@@ -75,7 +75,7 @@ export default function ComplaintsTab() {
                             Mark completed
                           </button>
                         ) : (
-                          <span className="portal-detail">Done {row.completedAt || ''}</span>
+                          <span className="portal-detail">Done</span>
                         )}
                       </td>
                     </tr>

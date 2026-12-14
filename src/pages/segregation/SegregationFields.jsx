@@ -1,9 +1,10 @@
 import { useId } from 'react';
-import { getRoutes, getSegCategories } from '../../data/api';
+import { getRoutes } from '../../data/api';
+import { DRY_TYPE, WET_TYPE } from '../../utils/wasteTypes';
 
-export default function SegregationFields({ route, onRouteChange, category, onCategoryChange }) {
+export default function SegregationFields({ route, onRouteChange, type, onTypeChange }) {
   const routeId = useId();
-  const categoryId = useId();
+  const typeId = useId();
 
   return (
     <>
@@ -15,10 +16,11 @@ export default function SegregationFields({ route, onRouteChange, category, onCa
         </select>
       </div>
       <div className="form-group segregation-filter-select">
-        <label htmlFor={categoryId}>Category</label>
-        <select id={categoryId} className="form-control" value={category} onChange={(event) => onCategoryChange(event.target.value)}>
-          <option value="All">All categories</option>
-          {getSegCategories().map((item) => <option key={item} value={item}>{item}</option>)}
+        <label htmlFor={typeId}>Type</label>
+        <select id={typeId} className="form-control" value={type} onChange={(event) => onTypeChange(event.target.value)}>
+          <option value="All">All types</option>
+          <option value={WET_TYPE}>Wet</option>
+          <option value={DRY_TYPE}>Dry</option>
         </select>
       </div>
     </>

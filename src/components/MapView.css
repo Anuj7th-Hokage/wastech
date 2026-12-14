@@ -141,8 +141,60 @@
 }
 
 .fleet-tone-teal { --fleet-vehicle-tone: #087c6e; }
-.fleet-tone-blue { --fleet-vehicle-tone: #059669; }
+.fleet-tone-blue { --fleet-vehicle-tone: #1d4ed8; }
 .fleet-tone-violet { --fleet-vehicle-tone: #713eae; }
+
+.ops-map-bin .ops-map-marker-pin {
+  width: 22px;
+  height: 22px;
+  background: var(--bin-fill, #64748b);
+}
+
+.ops-map-bin .ops-map-marker-pin svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ops-map-bin.is-filled { --bin-fill: #d97706; }
+.ops-map-bin.is-empty { --bin-fill: #059669; }
+.ops-map-bin.is-offline { --bin-fill: #64748b; }
+
+.ops-map-legend {
+  position: absolute;
+  z-index: 500;
+  bottom: 22px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgb(23 44 61 / 22%);
+  list-style: none;
+  color: var(--ops-ink);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.ops-map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ops-map-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bin-fill, #64748b);
+}
+
+.ops-map-legend .is-filled { --bin-fill: #d97706; }
+.ops-map-legend .is-empty { --bin-fill: #059669; }
+.ops-map-legend .is-offline { --bin-fill: #64748b; }
 
 .ops-map-marker.is-active .ops-map-marker-pin {
   width: 38px;

@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { ArrowUpRight, Download, FileSpreadsheet, Recycle, Route } from 'lucide-react';
-import { getAttendanceForMonth, getEmployees, todayStr } from '../data/api';
-import { shiftFromInTime, shiftKeyFromName } from '../utils/dates';
-import { downloadXlsx } from '../utils/download';
+import { todayStr } from '../data/api';
+import { shiftKeyFromName } from '../utils/dates';
 import { ATTENDANCE_CHART_ROLES } from '../utils/streams';
+import { recentMonths, WASTE_SERIES, wasteBuckets } from '../utils/wasteSeries';
+import { WastePeriodControls } from './CollectionChart';
+import './CollectionChart.css';
 import './DashboardAnalytics.css';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip);
@@ -271,27 +273,90 @@ export function RouteClearancePanel({ routes }) {
   );
 }
 
-export function SegregationReport({ summary }) {
-  const metrics = [
-    { label: 'Wet collected', value: `${WEIGHT.format(summary.wet)} kg`, tone: 'accent' },
-    { label: 'Dry collected', value: `${WEIGHT.format(summary.dry)} kg`, tone: 'steel' },
-    { label: 'Hazardous in store', value: NUMBER.format(summary.inStore), tone: 'slate' },
-    { label: 'Overdue', value: NUMBER.format(summary.overdue), tone: 'amber' },
-  ];
+export function SegregationReport() {
+  const [months] = useState(recentMonths);
+  const [mode, setMode] = useState('day');
+  const [date, setDate] = useState(todayStr);
+  const [monthValue, setMonthValue] = useState(months[0].value);
+  const selected = months.find((item) => item.value === monthValue) || months[0];
+  const summary = wasteBuckets({ mode, date, year: selected.year, month: selected.month });
+  const slices = WASTE_SERIES.filter((series) => summary.totals[series.key] > 0);
+  const chartData = {
+    labels: slices.map((series) => series.label),
+    datasets: [{
+      data: slices.map((series) => summary.totals[series.key]),
+      backgroundColor: slices.map((series) => series.color),
+      borderWidth: 0,
+      hoverOffset: 4,
+    }],
+  };
+
   return (
     <section className="ops-panel operations-report segregation-report" aria-labelledby="ops-segregation">
-      <ReportHeading id="ops-segregation" title="Segregation" to="/segregation" icon={Recycle} />
-      <dl className="analytics-segregation">
-        {metrics.map(({ label, value, tone }) => (
-          <div key={label} className={`analytics-seg-${tone}`}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
+      <div className="segregation-report-heading">
+        <ReportHeading id="ops-segregation" title="Segregation" to="/segregation" icon={Recycle} />
+        <WastePeriodControls
+          mode={mode}
+          onMode={setMode}
+          date={date}
+          onDate={setDate}
+          monthValue={monthValue}
+          onMonth={setMonthValue}
+          months={months}
+        />
+      </div>
+      <p className="analytics-segregation-note">Wet waste, and dry waste split into plastic, cardboard, thermocol, and other.</p>
+      <dl className="analytics-segregation analytics-segregation-pair">
+        <div className="analytics-seg-accent">
+          <dt>Wet collected</dt>
+          <dd>{WEIGHT.format(summary.wet)} kg</dd>
+        </div>
+        <div className="analytics-seg-steel">
+          <dt>Dry collected</dt>
+          <dd>{WEIGHT.format(summary.dry)} kg</dd>
+        </div>
       </dl>
+      {summary.weight > 0 ? (
+        <div className="segregation-chart">
+          <div className="segregation-donut">
+            <Doughnut
+              aria-label={`Segregation by type, ${WEIGHT.format(summary.weight)} kilograms`}
+              data={chartData}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                cutout: '62%',
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    ...tooltip,
+                    callbacks: {
+                      label: (item) => `${item.label}: ${WEIGHT.format(item.raw)} kg`,
+                    },
+                  },
+                },
+              }}
+            />
+          </div>
+          <ul className="waste-legend segregation-type-list">
+            {WASTE_SERIES.map((series) => (
+              <li key={series.key}>
+                <i style={{ background: series.color }} aria-hidden="true" />
+                <span>{series.label}</span>
+                <strong>{WEIGHT.format(summary.totals[series.key])} kg</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="collection-chart-empty segregation-empty" role="status">No collections logged in this period.</p>
+      )}
     </section>
   );
 }
+
+const MUSTER_STATIC_URL = `${import.meta.env.BASE_URL}muster/Muster_roll.xlsx`;
 
 export function MusterExport() {
   const [currentYear, currentMonth] = todayStr().split('-');
@@ -302,21 +367,21 @@ export function MusterExport() {
   const lastYear = Math.max(2027, Number(currentYear) + 1);
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => lastYear - index);
 
-  function handleExport(event) {
+  async function handleExport(event) {
     event.preventDefault();
     setError('');
     try {
-      const employees = new Map(getEmployees().map(({ id, employee_id }) => [id, employee_id]));
-      const rows = getAttendanceForMonth(month, year).map((record) => ({
-        'Employee Id': employees.get(record.employee_id) || record.employee_id,
-        'Employee Name': record.employee_name,
-        Designation: record.designation,
-        Date: record.date,
-        'In Time': record.time_in,
-        'Out Time': record.time_out,
-        Shift: shiftFromInTime(record.time_in),
-      }));
-      downloadXlsx(`Muster_${month}_${year}.xlsx`, rows, 'Muster');
+      const response = await fetch(MUSTER_STATIC_URL);
+      if (!response.ok) throw new Error('missing muster file');
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Muster_${month}_${year}.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     } catch {
       setError('The muster roll could not be downloaded. Please try again.');
     }

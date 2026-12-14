@@ -40,7 +40,7 @@ export default function FeedbackTab() {
                   <th>Location</th>
                   <th>Area</th>
                   <th>Ratings</th>
-                  <th>Submitted</th>
+                  <th>Action done on</th>
                   <th>Notes</th>
                   <th>Action</th>
                 </tr>
@@ -66,7 +66,7 @@ export default function FeedbackTab() {
                           ))}
                         </div>
                       </td>
-                      <td>{row.createdAt}</td>
+                      <td>{row.completedAt || '—'}</td>
                       <td>
                         <div className="portal-detail"><strong>Suggestion:</strong> {row.suggestions}</div>
                         <div className="portal-detail"><strong>Description:</strong> {row.description}</div>
@@ -78,7 +78,7 @@ export default function FeedbackTab() {
                             Mark completed
                           </button>
                         ) : (
-                          <span className="portal-detail">Done {row.completedAt || ''}</span>
+                          <span className="portal-detail">Done</span>
                         )}
                       </td>
                     </tr>

@@ -18,10 +18,6 @@ import ShiftAttendance from './pages/shifts/ShiftAttendance';
 import WorkReports from './pages/work/WorkReports';
 import WorkRouteChecklist from './pages/work/WorkRouteChecklist';
 import SegregationLayout from './pages/segregation/SegregationLayout';
-import SetupTab from './pages/segregation/SetupTab';
-import CollectionLogTab from './pages/segregation/CollectionLogTab';
-import HazardStoreTab from './pages/segregation/HazardStoreTab';
-import ReportTab from './pages/segregation/ReportTab';
 import FormsLanding from './pages/forms/FormsLanding';
 import ComplaintForm from './pages/forms/ComplaintForm';
 import FeedbackForm from './pages/forms/FeedbackForm';
@@ -69,12 +65,10 @@ export default function App() {
             <Route index element={<ComplaintsTab />} />
             <Route path="feedback" element={<FeedbackTab />} />
           </Route>
-          <Route path="/segregation" element={<SegregationLayout />}>
-            <Route index element={<SetupTab />} />
-            <Route path="log" element={<CollectionLogTab />} />
-            <Route path="hazard" element={<HazardStoreTab />} />
-            <Route path="report" element={<ReportTab />} />
-          </Route>
+          <Route path="/segregation" element={<SegregationLayout />} />
+          <Route path="/segregation/log" element={<Navigate to="/segregation" replace />} />
+          <Route path="/segregation/hazard" element={<Navigate to="/segregation" replace />} />
+          <Route path="/segregation/report" element={<Navigate to="/segregation" replace />} />
         </Route>
         <Route path="/forms" element={<FormsLanding />} />
         <Route path="/forms/complaint" element={<ComplaintForm />} />
