@@ -272,9 +272,9 @@ export function RouteClearancePanel({ routes }) {
 const MUSTER_STATIC_URL = `${import.meta.env.BASE_URL}muster/Muster_roll.xlsx`;
 
 export function MusterExport() {
-  const [currentYear, currentMonth] = todayStr().split('-');
-  const [month, setMonth] = useState(currentMonth);
-  const [year, setYear] = useState(currentYear);
+  const [currentYear] = todayStr().split('-');
+  const [month, setMonth] = useState('11');
+  const [year, setYear] = useState('2026');
   const [error, setError] = useState('');
   const firstYear = Math.min(2022, Number(currentYear));
   const lastYear = Math.max(2027, Number(currentYear) + 1);
