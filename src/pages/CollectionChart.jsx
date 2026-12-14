@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js';
 import { ChevronDown } from 'lucide-react';
 import { Bar } from 'react-chartjs-2';
-import { todayStr } from '../data/api';
 import { recentMonths, WASTE_SERIES, wasteBuckets } from '../utils/wasteSeries';
 import './CollectionChart.css';
 
@@ -11,23 +10,14 @@ ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip);
 const weightFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });
 const chartFont = { family: 'Plus Jakarta Sans, system-ui, sans-serif', size: 11, weight: 500 };
 
-function WastePeriodFilter({ mode, onMode, date, onDate, monthValue, onMonth, months }) {
+function WastePeriodFilter({ mode, onMode, monthValue, onMonth, months }) {
   return (
     <div className="waste-period">
-      <div className="collection-chart-period" role="group" aria-label="Collection period">
-        <button type="button" aria-pressed={mode === 'day'} onClick={() => onMode('day')}>Day</button>
+      <div className="collection-chart-period" role="group" aria-label="Segregation period">
+        <button type="button" aria-pressed={mode === 'week'} onClick={() => onMode('week')}>Week</button>
         <button type="button" aria-pressed={mode === 'month'} onClick={() => onMode('month')}>Month</button>
       </div>
-      {mode === 'day' ? (
-        <input
-          className="form-control waste-period-input"
-          type="date"
-          aria-label="Day"
-          max={todayStr()}
-          value={date}
-          onChange={(event) => onDate(event.target.value)}
-        />
-      ) : (
+      {mode === 'month' && (
         <select
           className="form-control waste-period-input"
           aria-label="Month"
@@ -106,17 +96,17 @@ function CollectionPlot({ points }) {
   return <Bar aria-hidden="true" data={data} options={options} />;
 }
 
-function CollectionValues({ points, hourly }) {
+function CollectionValues({ points }) {
   return (
     <details className="collection-chart-values">
       <summary>
         View chart data <ChevronDown size={14} aria-hidden="true" />
       </summary>
-      <div className="collection-chart-table" tabIndex={0} role="region" aria-label="Collection chart data">
+      <div className="collection-chart-table" tabIndex={0} role="region" aria-label="Segregation chart data">
         <table>
           <thead>
             <tr>
-              <th scope="col">{hourly ? 'Hour starting' : 'Date'}</th>
+              <th scope="col">Date</th>
               {WASTE_SERIES.map((series) => <th key={series.key} scope="col">{series.label}</th>)}
               <th scope="col">Total kg</th>
             </tr>
@@ -144,30 +134,25 @@ export function WastePeriodControls(props) {
 
 export default function CollectionChart() {
   const [months] = useState(recentMonths);
-  const [mode, setMode] = useState('day');
-  const [date, setDate] = useState(todayStr);
+  const [mode, setMode] = useState('week');
   const [monthValue, setMonthValue] = useState(months[0].value);
   const selected = months.find((item) => item.value === monthValue) || months[0];
   const { count, weight, points } = wasteBuckets({
     mode,
-    date,
     year: selected.year,
     month: selected.month,
   });
-  const hourly = mode === 'day';
 
   return (
     <section className="ops-panel collection-chart" aria-labelledby="collection-chart-title">
       <div className="collection-chart-heading">
         <div>
-          <h2 id="collection-chart-title">Collection activity</h2>
-          <p>{hourly ? 'Waste weight by hour and type' : 'Waste weight by day and type'}</p>
+          <h2 id="collection-chart-title">Segregation</h2>
+          <p>Waste weight by day and type</p>
         </div>
         <WastePeriodFilter
           mode={mode}
           onMode={setMode}
-          date={date}
-          onDate={setDate}
           monthValue={monthValue}
           onMonth={setMonthValue}
           months={months}
@@ -192,7 +177,7 @@ export default function CollectionChart() {
               <li key={series.key}><i style={{ background: series.color }} aria-hidden="true" />{series.label}</li>
             ))}
           </ul>
-          <CollectionValues points={points} hourly={hourly} />
+          <CollectionValues points={points} />
         </div>
       )}
     </section>

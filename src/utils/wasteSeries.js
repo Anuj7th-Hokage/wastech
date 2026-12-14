@@ -10,9 +10,6 @@ export const WASTE_SERIES = [
   { key: 'Other', label: 'Other', color: '#64748b' },
 ];
 
-const DAY_START = 6;
-const DAY_END = 18;
-
 function emptyWeights() {
   return Object.fromEntries(WASTE_SERIES.map((series) => [series.key, 0]));
 }
@@ -47,25 +44,25 @@ function monthDays(year, month) {
   return { start, end, days };
 }
 
-export function wasteBuckets({ mode, date, year, month }) {
-  const day = date || todayStr();
-  const range = mode === 'month'
-    ? monthDays(year, month)
-    : { start: day, end: day, days: [day] };
+function weekDays() {
+  const end = todayStr();
+  const start = addDays(end, -6);
+  const days = [];
+  for (let cursor = start; cursor <= end; cursor = addDays(cursor, 1)) days.push(cursor);
+  return { start, end, days };
+}
+
+export function wasteBuckets({ mode, year, month }) {
+  const range = mode === 'month' ? monthDays(year, month) : weekDays();
   const records = range.start <= range.end ? getCollectionsReport({ from: range.start, to: range.end }) : [];
   const dayFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
-  const points = mode === 'day'
-    ? Array.from({ length: DAY_END - DAY_START + 1 }, (_, index) => {
-      const hour = DAY_START + index;
-      return { key: hour, label: `${String(hour).padStart(2, '0')}:00`, count: 0, weight: 0, ...emptyWeights() };
-    })
-    : range.days.map((item) => ({
-      key: item,
-      label: dayFormat.format(new Date(`${item}T12:00:00`)),
-      count: 0,
-      weight: 0,
-      ...emptyWeights(),
-    }));
+  const points = range.days.map((item) => ({
+    key: item,
+    label: dayFormat.format(new Date(`${item}T12:00:00`)),
+    count: 0,
+    weight: 0,
+    ...emptyWeights(),
+  }));
   const index = new Map(points.map((point, position) => [point.key, position]));
   const totals = emptyWeights();
   let count = 0;
@@ -74,9 +71,7 @@ export function wasteBuckets({ mode, date, year, month }) {
   records.forEach((record) => {
     const kg = Number(record.weight_kg);
     if (!Number.isFinite(kg) || kg < 0) return;
-    const key = mode === 'day'
-      ? Number.parseInt(String(record.collected_at).slice(11, 13), 10)
-      : calendarDateFromTs(record.collected_at);
+    const key = calendarDateFromTs(record.collected_at);
     const point = points[index.get(key)];
     const series = seriesKey(record);
     if (!point || totals[series] == null) return;

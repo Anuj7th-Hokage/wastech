@@ -20,7 +20,6 @@ import {
   BinStatusPanel,
   MusterExport,
   RouteClearancePanel,
-  SegregationReport,
 } from './DashboardAnalytics';
 import './Dashboard.css';
 
@@ -215,14 +214,15 @@ export default function Dashboard() {
           <StatCard key={stat.label} {...stat} value={typeof value === 'number' ? numberFormat.format(value) : value} />
         ))}
       </section>
-      <FleetPanel tracked={linkedVehicles} telemetry={telemetry} />
       <MusterExport />
       <div className="dashboard-grid">
-        <AttendancePanel attendance={attendance} />
-        <BinStatusPanel bins={bins} canManage={isAdmin()} />
         <CollectionChart />
+        <BinStatusPanel bins={bins} canManage={isAdmin()} />
+      </div>
+      <FleetPanel tracked={linkedVehicles} telemetry={telemetry} />
+      <div className="dashboard-grid">
+        <AttendancePanel attendance={attendance} />
         <RouteClearancePanel routes={routes} />
-        <SegregationReport />
       </div>
     </div>
   );

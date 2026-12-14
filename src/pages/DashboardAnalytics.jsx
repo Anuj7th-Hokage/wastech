@@ -2,13 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
-import { ArrowUpRight, Download, FileSpreadsheet, Recycle, Route } from 'lucide-react';
+import { ArrowUpRight, Download, FileSpreadsheet, Route } from 'lucide-react';
 import { todayStr } from '../data/api';
 import { shiftKeyFromName } from '../utils/dates';
 import { ATTENDANCE_CHART_ROLES } from '../utils/streams';
-import { recentMonths, WASTE_SERIES, wasteBuckets } from '../utils/wasteSeries';
-import { WastePeriodControls } from './CollectionChart';
-import './CollectionChart.css';
 import './DashboardAnalytics.css';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip);
@@ -18,7 +15,6 @@ const ROLE_COLORS = ['#059669', '#34d399', '#047857', '#bf8638', '#0f766e', '#b9
 const ROLES = ATTENDANCE_CHART_ROLES.map((role, index) => ({ ...role, color: ROLE_COLORS[index] || '#4d7c67' }));
 const CHART_FONT = { family: 'Plus Jakarta Sans, system-ui, sans-serif', size: 11, weight: 500 };
 const NUMBER = new Intl.NumberFormat('en-IN');
-const WEIGHT = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const MONTHS = Array.from({ length: 12 }, (_, index) => {
   const month = new Date(2020, index, 1);
   return {
@@ -270,89 +266,6 @@ export function RouteClearancePanel({ routes }) {
         { label: 'In progress', count: routes.inProgress, color: '#6e9bb4' },
       ]}
     />
-  );
-}
-
-export function SegregationReport() {
-  const [months] = useState(recentMonths);
-  const [mode, setMode] = useState('day');
-  const [date, setDate] = useState(todayStr);
-  const [monthValue, setMonthValue] = useState(months[0].value);
-  const selected = months.find((item) => item.value === monthValue) || months[0];
-  const summary = wasteBuckets({ mode, date, year: selected.year, month: selected.month });
-  const slices = WASTE_SERIES.filter((series) => summary.totals[series.key] > 0);
-  const chartData = {
-    labels: slices.map((series) => series.label),
-    datasets: [{
-      data: slices.map((series) => summary.totals[series.key]),
-      backgroundColor: slices.map((series) => series.color),
-      borderWidth: 0,
-      hoverOffset: 4,
-    }],
-  };
-
-  return (
-    <section className="ops-panel operations-report segregation-report" aria-labelledby="ops-segregation">
-      <div className="segregation-report-heading">
-        <ReportHeading id="ops-segregation" title="Segregation" to="/segregation" icon={Recycle} />
-        <WastePeriodControls
-          mode={mode}
-          onMode={setMode}
-          date={date}
-          onDate={setDate}
-          monthValue={monthValue}
-          onMonth={setMonthValue}
-          months={months}
-        />
-      </div>
-      <p className="analytics-segregation-note">Wet waste, and dry waste split into plastic, cardboard, thermocol, and other.</p>
-      <dl className="analytics-segregation analytics-segregation-pair">
-        <div className="analytics-seg-accent">
-          <dt>Wet collected</dt>
-          <dd>{WEIGHT.format(summary.wet)} kg</dd>
-        </div>
-        <div className="analytics-seg-steel">
-          <dt>Dry collected</dt>
-          <dd>{WEIGHT.format(summary.dry)} kg</dd>
-        </div>
-      </dl>
-      {summary.weight > 0 ? (
-        <div className="segregation-chart">
-          <div className="segregation-donut">
-            <Doughnut
-              aria-label={`Segregation by type, ${WEIGHT.format(summary.weight)} kilograms`}
-              data={chartData}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: false,
-                cutout: '62%',
-                plugins: {
-                  legend: { display: false },
-                  tooltip: {
-                    ...tooltip,
-                    callbacks: {
-                      label: (item) => `${item.label}: ${WEIGHT.format(item.raw)} kg`,
-                    },
-                  },
-                },
-              }}
-            />
-          </div>
-          <ul className="waste-legend segregation-type-list">
-            {WASTE_SERIES.map((series) => (
-              <li key={series.key}>
-                <i style={{ background: series.color }} aria-hidden="true" />
-                <span>{series.label}</span>
-                <strong>{WEIGHT.format(summary.totals[series.key])} kg</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <p className="collection-chart-empty segregation-empty" role="status">No collections logged in this period.</p>
-      )}
-    </section>
   );
 }
 
